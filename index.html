@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Resolve endpoint prototype</title>
+<meta name="claude:search" content="Clickable product prototype of the Resolve endpoint in OneVerify, an insurance eligibility tool. An RCM manager sees live analytics, API usage, per-patient recovery paths, ROI with agreed assumptions, and settings. A second flow lets a new customer run a pilot sample and watch an agent recover records live. All data is sample data. Cream and deep purple dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f0eb;--card:#fff;--ink:#2a1b41;--mut:#6a5f7b;--line:#e3dad0;--soft:#f0eafd;--pur:#7552e6;--lil:#b9a3ff;--deep:#2a1b41;--ok:#1f6e45;--okb:#e2f2e8;--wa:#85540a;--wab:#fbefd6;--gr:#62586f;--grb:#ece6e0}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;font-weight:500;text-wrap:balance}
+h2{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.01em}h3{font-size:15px;font-weight:500}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lil);outline-offset:2px}
+.w{max-width:1760px;margin:auto;padding-inline:24px}
+.mut{color:var(--mut)}.sm{font-size:13px}.num{text-align:right}
+header{border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:8px 28px;min-height:60px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:500;letter-spacing:-.03em}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;border-bottom:2px solid transparent;min-height:44px;padding:0 12px;color:var(--mut);font-weight:500}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--pur)}
+.who{margin-left:auto;display:flex;gap:10px;align-items:center}
+.chip{background:#e0d7cd;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:500}
+.av{width:36px;height:36px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:500}
+.av{flex:none}.me{position:relative}.me summary{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 8px;border-radius:12px;list-style:none}.me summary::-webkit-details-marker{display:none}.me summary:hover,.me[open] summary{background:#e9e1d8}.me svg{flex:none;width:12px;color:var(--mut);transition:rotate .15s}.me[open] svg{rotate:180deg}
+.nm{line-height:1.3}.nm b,.nm span{display:block}.nm b{font-size:14px;font-weight:500}.nm span{font-size:12px;font-weight:500;color:var(--mut)}
+.ppl{position:absolute;right:0;top:calc(100% + 6px);z-index:4;width:300px;max-width:calc(100vw - 32px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 8px;box-shadow:0 8px 28px #2a1b4126}.ppl ul{list-style:none;margin:6px 0 0;padding:0}.ppl li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #efe8e0}.ppl li:last-child{border:0}.ppl .nm{flex:1}.ppl li:not(:first-child) .av{background:var(--soft);color:#5633c4}
+.top{display:flex;gap:16px 24px;align-items:end;justify-content:space-between;flex-wrap:wrap;padding-block:28px 20px}
+#bar .top{min-height:92px;padding-block:18px 10px}#bar h1{font-size:28px}
+.tabs{margin-bottom:24px}
+.seg{display:inline-flex;background:#e9e1d8;border-radius:99px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:99px;min-height:40px;padding:0 16px;font-weight:500;font-size:14px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.btn{border:0;border-radius:99px;min-height:44px;padding:0 22px;background:var(--pur);color:#fff;font-weight:500;font-size:14px}
+.btn:hover{background:#6440d8}.btn.dk{background:var(--deep)}.btn.lt{background:none;border:1px solid #cbbfd8;color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
+.g2.a{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.g2.pair{grid-template-columns:minmax(0,1fr)}
+.rng{display:flex;gap:14px;align-items:center}.rng select{font-weight:500;font-size:15px;border-radius:99px;padding:0 42px 0 18px;background-position:right 16px center;border-color:#cbbfd8}
+.live{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:500;color:var(--ok)}.live i{width:8px;height:8px;border-radius:50%;background:#2e8b5b;animation:p 1.2s infinite alternate}
+#tabs{position:relative;flex-wrap:nowrap;gap:2px;width:fit-content;max-width:100%;padding:3px;background:var(--card);border:1px solid #cbbfd8;border-radius:99px}
+#tabs button{position:relative;z-index:1;border:0;border-radius:99px;padding:0 18px;font-size:14px;white-space:nowrap;transition:color .15s,background .15s}#tabs button:hover,#nav button:hover{color:var(--ink)}#tabs button:hover{background:var(--soft)}#tabs button[aria-current=page]{color:#fff;background:none}
+@media(min-width:1200px){#tabs button{min-height:36px}}
+@media(max-width:600px){#tabs{width:100%;gap:0;overflow-x:auto;scrollbar-width:none}#tabs button{flex:1 0 auto;padding:0 5px;font-size:13px}#tabs button:focus-visible{outline-offset:-3px}}
+#tabs::after{content:"";position:absolute;top:3px;bottom:3px;left:0;border-radius:99px;width:var(--tw,0);translate:var(--tx,0);background:var(--pur);transition:translate .22s ease,width .22s ease}
+main.in{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.rtop{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;padding-block:22px 16px}.rtop h1{font-size:32px;font-weight:500;outline:0}.rtop .sub{flex:1 1 100%;margin:-6px 0 0 60px}
+.bk{flex:none;width:44px;height:44px;margin-left:-6px;border:0;border-radius:50%;background:none;display:grid;place-items:center}.bk:hover{background:#e9e1d8}.bk svg{width:22px}.rtop .stats{margin-left:auto;display:flex;gap:28px}.stats div{text-align:right}.stats span{display:block;font-size:13px;color:var(--mut)}.stats b{font-size:18px}
+.finds{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:20px}.find{display:inline-flex;gap:9px;align-items:center;background:var(--card);border:1px solid #d9cfc4;border-radius:99px;padding:8px 16px 8px 13px;font-weight:500;font-size:15px}.find svg{flex:none;width:18px;color:var(--mut)}.find.hi svg{color:#c2402c}.find.wa svg{color:#b06f12}.find.ok svg{color:#2e8b5b}.find em{font-style:normal;font-weight:500;color:var(--ok);border-left:1px solid var(--line);padding-left:9px}
+.rec{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(330px,1fr);gap:20px;align-items:start}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;container-type:inline-size}
+.sec{padding:22px 28px 26px;border-top:1px solid var(--line)}.sec:first-child{border-top:0}.sec.pol{background:#f7f2ec}
+.sec>summary{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;list-style:none;font-size:23px;font-weight:500;letter-spacing:-.01em;min-height:44px}.sec>summary::-webkit-details-marker{display:none}.sec>summary>svg{width:15px;transition:rotate .18s}.sec:not([open])>summary>svg{rotate:180deg}
+.sq{display:inline-block;border:1px solid #b7a6ee;background:#e6dffa;color:var(--ink);border-radius:6px;padding:4px 10px;font-size:14px;font-weight:500;line-height:1.4;letter-spacing:0}.sq.pl{background:none;border-color:#d6ccc1}.sq.off{background:#ece6e0;border-color:#cfc5ba}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;align-items:start}
+.rec .kv{display:block;margin:0}.kv>div{display:grid;grid-template-columns:minmax(0,min(172px,42%)) minmax(0,1fr);gap:14px;padding:7px 0;align-items:start}.kv dt{font-size:15px;font-weight:500;color:var(--ink)}.kv dd{font-size:15px;font-weight:500}
+.fxb{display:grid;grid-template-columns:minmax(0,auto) auto;justify-content:start;align-items:start;width:fit-content;max-width:100%;background:#fff;border:1px solid #cdbff3;border-radius:10px;padding:8px 12px;margin:-4px 0 2px -13px;box-shadow:0 1px 0 #e9e1f9}.fxb b{color:#5633c4}.fxb small{grid-column:1/-1;font-size:13px;color:var(--mut);margin-top:1px}.fxb s{overflow-wrap:anywhere}
+.cp{border:0;background:none;padding:4px;margin:-1px -4px 0 6px;line-height:0;border-radius:6px;color:var(--mut)}.cp:hover{background:var(--soft);color:var(--pur)}.cp svg{width:16px}.cp.dn{color:var(--ok)}
+.subh{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:500;margin:26px 0 10px}.subh svg{flex:none;width:20px}.subh::after{content:"";flex:1;height:1px;background:#cbbfb2}
+.box{margin-top:12px}.box h3{font-size:16px;font-weight:500;margin-bottom:6px}.box .kv{border-left:1.5px solid var(--ink);padding-left:18px}.sec>.two>.box{margin-top:0}
+.miss{color:var(--wa);font-weight:500}
+.fixg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:14px;margin-top:8px}.fixc{border:1px solid #d9cdf6;background:#faf8ff;border-radius:12px;padding:13px 15px}.fixc span{display:block;font-size:13px;color:var(--mut)}.fixc h3{margin-bottom:6px}.fixc s{font-size:14px;color:var(--mut);display:block;overflow-wrap:anywhere}.fixc b{display:block;color:#5633c4;font-size:16px;line-height:1.35;overflow-wrap:anywhere}.fixc span{margin-top:8px}
+.pr2{display:flex;gap:10px;align-items:center;background:#e8ecfa;border-radius:8px;padding:10px 14px;font-size:14px;margin-top:14px}.pr2 svg{flex:none;width:18px}
+.rec .agent{padding:0;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;border-radius:18px;overscroll-behavior:contain}.agent .hd{align-items:center;margin:0;padding:16px 20px;min-height:76px;flex-wrap:nowrap}.agent .hd .btn{flex:none;padding:0 18px}.agent .log,.agent .cta{margin:20px}.agent .log{margin-bottom:4px}
+.stp{display:flex;gap:8px;justify-content:space-between;align-items:start;margin-bottom:2px}.stp h3{line-height:1.4}.stp .tag{flex:none}.log li{font-size:14px}.rec .mini{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:10px 0 0;background:#faf7f3;border-radius:10px;padding:10px 12px}.mini dt{font-size:12px}.mini dd{font-size:13px}.mini code{font:600 12px ui-monospace,Menlo,monospace}
+.ban{display:flex;gap:10px;align-items:center;padding:10px 20px;font-size:14px;font-weight:500;background:var(--okb);color:var(--ok);border-block:1px solid #cfe6d8}.ban::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}.ban.wa{background:var(--wab);color:var(--wa);border-color:#f1ddb4}.ban.go::before{animation:p .8s infinite alternate}
+@container(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}.two>.box{margin-top:16px}}
+@media(max-width:1000px){.rec{grid-template-columns:minmax(0,1fr)}.rec .agent{position:static;max-height:none}.rtop .stats{margin-left:0;flex:1 1 100%}.stats div{text-align:left}.rtop .sub{margin:0}}
+@media(max-width:600px){.sec{padding:18px}.rtop h1{font-size:26px}.kv>div{grid-template-columns:minmax(0,42%) minmax(0,1fr)}.rtop .stats{gap:18px;justify-content:space-between}}
+.hero{background:var(--deep);color:#fff;border-radius:20px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;align-items:center}
+.hero .mut{color:#c8bcda}.big{font-size:clamp(54px,7vw,84px);line-height:1;font-weight:500;letter-spacing:-.04em}
+.hero p{max-width:36ch}
+.row{display:grid;grid-template-columns:1.1fr 1.5fr 1.3fr;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:20px;border-block:1px solid var(--line)}
+.row>div{padding:16px 14px;border-left:1px solid var(--line)}.row>div:first-child{border:0;padding-left:0}
+.row b{display:block;font-size:25px;line-height:1.2;letter-spacing:-.02em}
+.row b small{font-size:16px;font-weight:500;color:var(--mut);letter-spacing:0}.row span{font-size:13px;color:var(--mut);display:block;margin-top:2px}.row.k5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.row.k7{grid-template-columns:repeat(12,minmax(0,1fr))}.k7>div{grid-column:span 4}.k7>div:nth-child(n+4){grid-column:span 3;border-top:1px solid var(--line)}.k7>div:nth-child(4){border-left:0;padding-left:0}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin-bottom:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;font-weight:500;color:var(--mut);text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}
+td{padding:11px 12px 11px 0;border-bottom:1px solid #efe8e0;vertical-align:middle}
+tr:last-child td{border-bottom:0}th.num,td.num{text-align:right}th:last-child,td:last-child{padding-right:0}
+tfoot td{font-weight:500;border-top:1px solid var(--line)}
+tr[data-p]{cursor:pointer}tr[data-p]:hover td{background:#faf7ff}
+.link{background:none;border:0;padding:0;font-weight:500;text-align:left;min-height:28px}
+.link:hover{color:var(--pur);text-decoration:underline}
+.bar{height:10px;background:#efe9f6;border-radius:4px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;transition:width .35s ease;background:var(--pur);border-radius:0 4px 4px 0}
+.tag{display:inline-block;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:500;white-space:nowrap;background:var(--grb);color:var(--gr)}
+.tag.ok{background:var(--okb);color:var(--ok)}.tag.wa{background:var(--wab);color:var(--wa)}.tag.pu{background:var(--soft);color:#5633c4}.tag.hi{background:#fbe4df;color:#a12f1f}
+.fx{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(70px,1fr) 64px 56px;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid #efe8e0}
+.fx:last-child{border:0}.fx .s{grid-column:1/-1;font-size:13px;color:var(--mut)}.fx.rk{grid-template-columns:minmax(0,680px) minmax(70px,1fr) 68px 68px 96px;column-gap:24px}.fx.rk .tag{justify-self:end}.fx.rh>:last-child{text-align:right}.fx.rh{padding:0 0 8px;font-size:13px;font-weight:500;color:var(--mut);align-items:end;border-color:var(--line)}.bd summary{width:fit-content}.bd summary:hover{color:var(--pur)}.bd .fx{padding:6px 0;border:0}.bd .fx>:first-child{padding-left:16px}.bd b,.fx .s p b{color:var(--ink)}.fx .s .pr{width:fit-content;background:var(--soft);color:#5633c4;border-radius:8px;padding:6px 10px;margin:4px 0 6px}.fx .s .pr b{color:inherit}
+tr.nb td{border-bottom:0;padding-bottom:0}tr.bdr td{padding-top:4px;font-size:13px;color:var(--mut)}.fx.rk.ms{grid-template-columns:minmax(0,1.5fr) minmax(70px,1fr) 16% 12%;column-gap:0}.ms b{padding-right:12px}.fx.rk.sp{grid-template-columns:minmax(0,220px) minmax(70px,1fr) 84px 84px 80px;row-gap:0}.fx.sp .bd .fx{padding:3px 0}@media(min-width:601px){.sp .bd summary{min-height:24px}}
+#plist{margin:0 -4px}.pl{table-layout:fixed;min-width:1080px}.pl th{background:#f8f4ef;border-bottom:0;font-size:12px;padding:11px 14px;text-align:left}.pl th:first-child{border-radius:10px 0 0 10px}.pl th:last-child{border-radius:0 10px 10px 0}
+.pl td{font-size:13px;line-height:1.4;padding:15px 14px;vertical-align:middle;overflow-wrap:break-word}.pl :is(th,td).num{text-align:right}.pl .gap{padding-left:26px}.pl .sm{font-size:12px;margin-top:2px}.pl .tag{font-size:12px;white-space:normal}.pl .day{font-weight:500;color:var(--ink)}
+.pz{min-width:960px}
+.pt{display:flex;gap:10px;align-items:center}.pt>div{min-width:0}.pt i{flex:none;width:30px;height:30px;line-height:1;border-radius:50%;background:var(--soft);color:#5633c4;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:500}
+.note{font-size:13px;color:var(--mut);margin-top:12px;max-width:75ch}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input[type=text],input[type=search],input[type=number],select{min-height:44px;border:1px solid #cfc4d6;border-radius:10px;background:#fff;padding:0 12px;font-size:16px}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;max-width:100%;padding:0 38px 0 14px;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%236a5f7b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 14px center;transition:border-color .15s}select:hover{border-color:var(--pur)}
+input[type=number]{width:104px;text-align:right}
+input[type=search]{flex:1 1 220px}.tools select{field-sizing:content}
+.hd.ph{align-items:center;gap:14px 24px}.ph .tools{margin:0}@media(min-width:601px){.ph .tools{flex:1 1 100%}}@media(min-width:1300px){.hd.ph{flex-wrap:nowrap}.ph>div:first-child{flex:none}.ph .tools{display:contents}.ph input[type=search]{flex:0 1 420px}}
+.sw{appearance:none;flex:none;width:48px;height:28px;border-radius:99px;background:#b9aec4;position:relative;margin:0;cursor:pointer;transition:background .15s}
+.sw::after{content:"";position:absolute;inset:3px auto 3px 3px;width:22px;border-radius:50%;background:#fff;transition:translate .15s}
+.sw:checked{background:var(--pur)}.sw:checked::after{translate:20px}
+.set{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid #efe8e0;min-height:44px}.set:last-child{border:0}
+.set p{font-size:13px;color:var(--mut)}
+.ints{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ints button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;line-height:1.45}
+.ints button[aria-pressed=true]{border:2px solid var(--pur);padding:15px;background:#faf7ff}
+.ints b{display:block;font-size:16px;margin-bottom:4px}
+pre{margin:0;background:var(--deep);color:#eee7ff;border-radius:12px;padding:16px;font:13px/1.6 ui-monospace,Menlo,monospace;overflow-x:auto}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 0}dt{font-size:13px;color:var(--mut)}dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.log{list-style:none;margin:0;padding:0}.log li{position:relative;padding:0 0 18px 26px}
+.log li::before{content:"";position:absolute;left:3px;top:6px;width:11px;height:11px;border-radius:50%;background:#b9aec4}
+.log li::after{content:"";position:absolute;left:8px;top:20px;bottom:-3px;width:1px;background:var(--line)}.log li:last-child::after{display:none}
+.log .ok::before{background:#2e8b5b}.log .wa::before{background:#c58a2a}.log .run::before{background:var(--pur);animation:p 1s infinite alternate}
+@keyframes p{to{opacity:.3}}
+.cta{background:var(--soft);border-radius:12px;padding:16px;margin-top:4px}.cta .btn{margin-top:12px}
+.steps{display:flex;gap:8px 28px;flex-wrap:wrap;padding:20px 0 4px;list-style:none;margin:0;color:var(--mut);font-weight:500;font-size:14px}
+.steps li{display:flex;gap:8px;align-items:center}.steps i{font-style:normal;width:26px;height:26px;border-radius:50%;border:1px solid #b9aec4;display:grid;place-items:center;font-size:13px}
+.steps .on{color:var(--ink)}.steps .on i{background:var(--deep);color:#fff;border-color:var(--deep)}.steps .dn i{background:var(--pur);border-color:var(--pur);color:#fff}
+.drop{text-align:center;padding:52px 24px}.drop.over{outline:2px dashed var(--pur)}.drop .tools{justify-content:center;margin:22px 0 0}
+.file{position:relative;display:inline-flex;align-items:center}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.cmp{display:grid;grid-template-columns:120px minmax(0,1fr) 78px;gap:12px;align-items:center;margin-top:12px}.cmp .bar{height:22px;background:#463560;border-radius:5px}.cmp .bar i{background:var(--lil);transition:width .3s}.cmp.f .bar i{background:#9488a5}.cmp b{font-size:22px;text-align:right}
+.eq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.eq b{display:block;font-size:32px;line-height:1.15;letter-spacing:-.02em}.eq span{font-size:13px;color:#c8bcda;display:block}
+.eq.kb{grid-template-columns:repeat(4,minmax(0,1fr))}.eq.kb b{font-size:clamp(24px,3.4vw,44px);margin:4px 0 6px}
+.eq.kb.five b{font-size:clamp(24px,2.6vw,38px)}@media(min-width:901px){.eq.kb.five{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:900px){}
+.part{background:#d6c9f5;color:var(--ink);font-size:22px;border-radius:16px 16px 0 0;padding:14px 28px;margin-top:40px}.part+.hero.sub{border-radius:0 0 16px 16px}@media(max-width:600px){.part{padding-inline:18px}}
+.hero.sub{background:var(--soft);color:var(--ink);border-radius:16px;padding-block:12px}.hero.sub .mut,.hero.sub .eq span{color:var(--mut)}.hero.sub .eq.kb b{font-size:clamp(21px,2.2vw,28px);margin:2px 0 4px}.hero.sub .kb>div:first-child b{color:#5633c4}
+@media(min-width:901px){.hero.sub .eq.kb{gap:0}.hero.sub .kb>div{padding-right:16px}.hero.sub .kb>div+div{border-left:1px solid #d6c9f5;padding-left:24px}}
+@media(min-width:1560px){.hero.sub .kb>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:center;line-height:1.4}.hero.sub .eq.kb b{grid-area:1/1/3/2;align-self:center;font-size:26px;margin:0}.hero.sub .kb span{grid-area:1/2;font-weight:500;color:var(--ink)}.hero.sub .kb p{grid-area:2/2}}
+.kb.five>div p.sm{width:fit-content;max-width:100%;background:#463560;color:#fff;font-weight:500;border-radius:8px;padding:3px 9px;overflow-wrap:anywhere}.kb.five>div:last-child p.sm{background:var(--okb);color:var(--ok)}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}.chain b{text-align:right}.chain .t{border-top:1px solid var(--line);padding-top:10px;font-weight:500}
+svg{display:block;width:100%}.tip{position:absolute;pointer-events:none;background:#fff;color:var(--ink);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;white-space:nowrap;box-shadow:0 4px 16px #0005}
+summary{cursor:pointer;font-weight:500;min-height:32px}
+footer{padding:28px 0 40px;color:var(--mut);font-size:13px}
+@media(max-width:900px){.eq.kb{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.g2,.g2.a{grid-template-columns:minmax(0,1fr)}.row,.row.k5{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}.row>div:nth-child(4){border-left:0;padding-left:0}}
+@media(max-width:600px){.w{padding-inline:16px}h1{font-size:28px}.row,.row.k5,.row.k7,.eq,.ints,dl{grid-template-columns:1fr 1fr}.k7>div,.k7>div:nth-child(n+4){grid-column:auto;border-top:0}.k7>div:first-child{grid-column:1/-1}.ints{grid-template-columns:1fr}.row>div{border-left:0;padding-left:0}.who{margin-left:0;flex:1 1 100%;justify-content:space-between;padding-bottom:8px}.card,.hero{padding:18px}.fx{grid-template-columns:minmax(0,1fr) 60px 52px}.fx .bar{display:none}.fx.rk{grid-template-columns:minmax(0,1fr) 44px 52px 68px;column-gap:8px}.fx.rk.ms{grid-template-columns:minmax(0,1fr) 68px 44px}.fx.rk.sp{grid-template-columns:minmax(0,1fr) 44px 60px 62px}.fx.sp .num{font-size:13px}.fx.rk h3{font-size:14px}.fx.rk .tag{padding-inline:8px}.fx.rh>:nth-child(2){display:none}.scroll table{min-width:620px}.cmp{grid-template-columns:84px minmax(0,1fr) 72px}}
+@media(min-width:601px){.fx.rk.sp{grid-template-columns:minmax(0,680px) minmax(70px,1fr) 82px 82px 68px}.fx.rk.sp.rh>span{white-space:nowrap}.fx.rk>.s>p{max-width:min(680px,100% - 398px);text-wrap:pretty}}
+@media(min-width:1200px){#bar:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:28px;min-height:92px;padding-block:14px}#bar .top{display:contents}#bar .tabs{margin:0;order:1}#bar .rng{order:2}}
+@media(min-width:1400px){.g2.pair{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.row.k7{grid-template-columns:repeat(7,minmax(0,1fr))}.k7>div:nth-child(n){grid-column:auto;border-top:0}.k7>div:nth-child(4){border-left:1px solid var(--line);padding-left:14px}}
+@media(min-width:1100px) and (max-width:1399px){.eq.kb.five{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:901px) and (max-width:1099px){.eq.kb,.eq.kb.five{grid-template-columns:repeat(2,minmax(0,1fr))}.hero.sub .eq.kb{row-gap:14px}.hero.sub .kb>div:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:560px){.eq.kb,.eq.kb.five{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.kps{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr);gap:20px;margin-top:20px}.kp{background:var(--soft);border-radius:16px;overflow:hidden}.kp h2{background:#d6c9f5;font-size:18px;padding:12px 24px}
+.kp .in{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);padding:16px 0}.kp .in>div{padding:2px 12px 2px 22px}.kp .in>div+div{border-left:1px solid #d6c9f5}.kp span,.kp p{display:block;font-size:13px;color:var(--mut)}.kp b{display:block;font-size:clamp(24px,2.3vw,32px);line-height:1.2;letter-spacing:-.02em;margin:3px 0 4px;white-space:nowrap}.kp .ac{color:#5633c4}.kp p b{display:inline;font-size:inherit;letter-spacing:0;margin:0}
+.sct{margin:44px 0 18px}.sct h2{font-size:26px;letter-spacing:-.02em}.sct p{margin-top:4px;color:var(--mut)}.kps+.sct{margin-top:40px}
+.risk{padding:0;overflow:hidden}.risk+.risk{margin-top:20px}.rh2{display:flex;gap:18px 40px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:24px 28px}.rh2 h2{font-size:21px}.rh2 p{margin-top:5px;color:var(--mut)}
+.rs{display:flex}.rs>div{padding:2px 24px}.rs>div+div{border-left:1px solid var(--line)}.rs>div:last-child{padding-right:0}.rs span{display:block;font-size:13px;color:var(--mut)}.rs b{display:block;font-size:26px;line-height:1.25;letter-spacing:-.02em}
+.tr{display:grid;grid-template-columns:var(--c);gap:0 20px;align-items:center;padding:0 28px}.tr>.c{text-align:right}.th{min-height:42px;background:#f8f4ef;border-block:1px solid #efe8e0;font-size:13px;font-weight:500;line-height:1.3;color:var(--mut)}
+.tw+.tw{border-top:1px solid #efe8e0}.tw .tr{min-height:98px;padding-block:18px}.sl .tw .tr{min-height:60px;padding-block:12px}.tw h3{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;font-size:16px;line-height:1.35}.sl .tw h3{font-weight:500;font-size:15px}.tw .c{font-size:16px;font-weight:500}.tw .c b{font-weight:500}
+.tw .tag{min-width:92px;text-align:center;padding:6px 0;font-size:13px}.tw.dim h3,.tw.dim .ds{color:var(--mut)}.tw.dim .tag{min-width:112px}
+summary.tr{list-style:none;transition:background .15s}summary.tr::-webkit-details-marker{display:none}summary.tr:hover{background:#fcfaff}.tw[open]>summary{background:#faf8ff}
+.bl{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:500;color:#5633c4;border:1px solid #cdbff3;border-radius:99px;padding:2px 11px}.bl svg{width:10px;transition:rotate .18s}.tw[open] .bl{background:var(--soft)}.tw[open] .bl svg{rotate:180deg}
+.cp1{display:block;width:fit-content;max-width:100%;background:var(--soft);color:#45298f;border-radius:8px;padding:6px 12px;font-size:14px;line-height:1.4}.cp1 b{color:#5633c4;margin-right:6px;white-space:nowrap}.tw .cp1{margin-top:9px}.ds{font-size:14px;color:var(--mut);margin-top:5px;font-weight:500}
+.sn{flex:none;display:inline-block;background:var(--deep);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:500}.sn.off{background:#b9aec4}.stp h3 .sn{margin-right:8px;vertical-align:1px}
+.bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:16px;background:#faf8ff;padding:4px 28px 26px}.bkw{background:#fff;border:1px solid #e4dbf8;border-radius:14px;padding:16px 20px 12px}.bkw h4{margin:0 0 6px;font-size:14px;font-weight:500}
+.bk1{display:grid;grid-template-columns:minmax(0,1fr) auto 46px;gap:7px 18px;align-items:baseline;padding:9px 0;font-size:14px}.bk1 .bar{grid-column:1/-1;order:9;height:8px}.bk1 .num{white-space:nowrap}.bk1 span.num{color:var(--mut)}.bk1 b{color:var(--ink)}
+.risk .note{margin:0;padding:15px 28px 18px;border-top:1px solid #efe8e0;max-width:none}.more{padding:16px 28px 20px;border-top:1px solid #efe8e0}
+.stg{list-style:none;margin:0;padding:4px 28px 26px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}.stg li{position:relative;border:1px solid #d6c9f5;background:#faf8ff;border-radius:14px;padding:16px 18px}.stg li+li::before{content:"";position:absolute;left:-16px;top:50%;width:8px;height:8px;border:solid #a792dd;border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.stg .no{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--pur);color:#fff;font-size:13px;font-weight:500;margin-bottom:10px}.stg h3{font-size:14px;line-height:1.3}.stg b{display:block;font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:6px 0 2px}.stg p{font-size:13px;color:var(--mut)}
+.stg .end{background:var(--deep);border-color:var(--deep);color:#fff}.stg .end p{color:#c8bcda}.stg .end b{color:var(--lil)}.stg .end .no{background:var(--lil);color:var(--deep)}.stg .off{background:#f8f5f1;border:1px dashed #cfc5ba;color:var(--mut)}.stg .off .no{background:#b9aec4}.stg .off b{font-size:18px;line-height:1.5;letter-spacing:0;margin-top:10px}.stg .go{border-color:var(--pur)}.stg .go b{color:#5633c4}
+.pst{padding:0 0 20px;gap:18px}.pst li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:11px;align-items:center;padding:12px 14px;background:var(--card)}.pst .no{grid-row:1/3;margin:0}.pst h3{font-size:14px}.pst b,.pst .off b{font-size:13px;font-weight:500;letter-spacing:0;line-height:1.4;margin:1px 0 0;color:var(--mut)}.pst p{display:none}.pst .end b{color:var(--lil)}.pst li+li::before{left:-14px}
+.avd{margin-top:18px}.avd h3{margin-bottom:8px}.kv .gy dt,.kv .gy dd{color:#a59bb0;font-weight:500}
+@media(max-width:1199px){.kps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.kp .in{grid-auto-flow:row;grid-template-columns:1fr 1fr;row-gap:14px}.kp .in>div{padding-left:18px}.kp .in>div:nth-child(odd){border-left:0}.kp h2{padding-inline:18px}
+.rh2,.tw .tr{padding-inline:18px}.rs{width:100%}.rs>div{padding:0 14px}.rs>div:first-child{padding-left:0}.rs b{font-size:21px}.th{display:none}.tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}.tr>.c1{grid-column:1/-1}.tr>.c{text-align:left}.tr>.c::before{content:attr(data-l);display:block;font-size:12px;font-weight:500;color:var(--mut);margin-bottom:2px}.dim .c:empty{display:none}.dim .c::before{display:none!important}.bks{padding:4px 18px 20px}.risk .note,.more{padding-inline:18px}.stg{grid-template-columns:minmax(0,1fr);gap:18px;padding-inline:18px}.pst{padding-inline:0;gap:10px}.stg li+li::before{left:50%;top:-14px;transform:rotate(135deg)}.pst li+li::before{display:none}}
+.lkb{display:flex;gap:18px;align-items:center;background:var(--deep);color:#fff;border-radius:18px;padding:22px 28px}.lkb>i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#463560;color:var(--lil)}.lkb svg{width:22px}.lkb h2{font-size:21px}.lkb p{margin-top:3px;color:#c8bcda}
+.lks{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:24px}.lkh{display:flex;gap:8px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#d6c9f5;padding:14px 28px}.lkh h2{font-size:19px}.lkp{display:inline-flex;gap:7px;align-items:center;background:#ffffffa6;border-radius:99px;padding:4px 13px 4px 10px;font-size:13px;font-weight:500;color:#4a2aa8}.lkp svg{width:14px}
+.lkg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}.lkg>div{padding:24px 28px 26px}.lkg>div+div{border-left:1px solid var(--line)}.lkg h3{font-size:15px}.lkg b{display:block;font-size:36px;line-height:1.15;letter-spacing:-.03em;margin:10px 0 8px;color:#5633c4}.lkg b small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--mut);margin-left:6px}.lkg p{font-size:13px;color:var(--mut);max-width:34ch}
+.lk2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch}.mn{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:6px 28px 12px}.mn>div{display:contents}.mn span,.mn b{padding:15px 0;border-bottom:1px solid #efe8e0}.mn>div:last-child>*{border:0}.mn span{font-weight:500;display:flex;align-items:center}.mn b{text-align:right;font-size:20px;letter-spacing:-.01em}.mn small{font-size:14px;font-weight:500;letter-spacing:0;color:var(--mut)}
+.res{background:var(--deep);color:#fff;border-radius:18px;padding:26px 28px;margin-top:24px;display:flex;flex-direction:column}.res h2{font-size:19px}.res .o{font-size:64px;font-weight:500;line-height:1;letter-spacing:-.04em;color:var(--lil);margin:18px 0 8px}.res p{color:#c8bcda}.res dl{display:block;margin:auto 0 0;padding-top:20px}.res dl div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #463560;padding:13px 0}.res dl div:last-child{padding-bottom:0}.res dt{font-size:15px;color:#c8bcda}.res dd{font-size:17px;font-weight:500}
+@media(max-width:1000px){.lkg{grid-template-columns:1fr 1fr}.lkg>div:nth-child(odd){border-left:0}.lkg>div:nth-child(n+3){border-top:1px solid var(--line)}.lk2{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:600px){.lkb,.lkh,.lkg>div{padding-inline:18px}.lkg>div{padding-block:18px}.lkg b{font-size:28px}.lkg b small{display:block;margin:2px 0 0}.mn{padding-inline:18px}.res{padding:22px 18px}}
+
+/* weight is reserved for headings, headline figures and the two highlighted measures */
+b,strong,th,.tag,.link,.btn{font-weight:500}h1,h2,.logo,.big,.sec>summary,.lkg b,.res .o{font-weight:600}
+h1{font-size:28px}h2{font-size:17px}h3{font-size:14px;font-weight:500}#bar h1{font-size:25px}.sm{font-size:12.5px}th{font-size:12px}td{font-size:14px}.tag{font-size:12.5px}
+.big{font-size:clamp(48px,5.6vw,68px)}.kp h2{font-size:15.5px;padding:10px 22px}.kp span,.kp p{font-size:12.5px}.kp b{font-size:clamp(21px,1.9vw,26px);font-weight:500}.kp .ac{font-weight:600}
+.sct{margin:36px 0 16px}.sct h2{font-size:21px}.rh2{padding:20px 26px}.rh2 h2{font-size:17px}.rh2 p{margin-top:3px}.rs>div{padding:0 22px}.rs b{font-size:21px}.rs span{font-size:12.5px}.rk0{color:#a8432f}
+.tr{gap:0 18px;padding-inline:26px}.th{min-height:38px;font-size:12px;font-weight:500}.tw .tr{min-height:66px;padding-block:12px}.sl .tw .tr{min-height:50px;padding-block:9px}.tw h3,.sl .tw h3{font-size:14px;font-weight:500}.tw .c,.tw .c b{font-size:14px;font-weight:400}.tw .c .hd1{font-weight:600}
+.tw .c .hl{display:inline-block;min-width:54px;text-align:center;border-radius:7px;padding:3px 8px;font-weight:600;background:var(--soft);color:#5633c4}.tw .c .hl.r{background:#fbe9e4;color:#a8432f}
+.tw .cp1{margin:0}.cp1{font-size:13px;padding:5px 11px}.tw .tag{min-width:78px;padding:4px 0}.tw .bar{height:8px}.ds{font-size:13px;margin-top:3px;font-weight:400}.md .ds{margin:0}
+.bl{border:0;padding:0;margin-top:3px;font-size:12.5px;font-weight:500}.tw[open] .bl{background:none}.c1 .bl{display:flex;width:fit-content}.bks{padding:4px 26px 22px}.bkw h4{font-size:13px;font-weight:500}.bk1{font-size:13px;padding:7px 0}.bk1 .bar{height:7px}.bk1.sp1{grid-template-columns:minmax(0,1fr) auto 64px}
+.sn{background:var(--soft);color:#5633c4;font-weight:500}.sn.off{background:var(--grb);color:var(--gr)}.risk .note{padding:13px 26px 15px;font-size:12.5px}.more{padding:14px 26px 16px}
+.tw.tot{background:#fbf8f4}.tw.tot .tr{min-height:46px;padding-block:9px}.tw.tot .c,.tw.tot h3{font-weight:500}.tw.tot.big1 .c{font-size:17px;font-weight:600;color:#5633c4}
+.stg{padding:2px 26px 22px}.stg li{padding:14px 16px}.stg h3{font-size:13px}.stg b{font-size:24px;font-weight:500}.stg .end b{font-weight:600}.stg p{font-size:12.5px}.stg .off b{font-size:15px}.pst{padding:0 0 18px}.pst li{padding:10px 13px}.pst b,.pst .off b,.pst .end b{font-size:12.5px;font-weight:400}
+.row b{font-size:21px}.row b small{font-size:14px;font-weight:400}.eq.kb.five b{font-size:clamp(22px,2.1vw,30px)}.part{font-size:18px;padding:11px 26px;margin-top:34px}.hero.sub .eq.kb b{font-size:clamp(20px,1.8vw,24px)}.eq span{font-size:12.5px}
+.rtop h1{font-size:26px}.stats b{font-size:16px}.stats span{font-size:12.5px}.sec>summary{font-size:18px}.sq{font-size:12.5px}.find{font-size:13.5px;padding:6px 14px 6px 12px;font-weight:400}.find svg{width:16px}.kv dt,.kv dd{font-size:14px;font-weight:400}.kv dt{color:var(--mut)}.kv>div{padding:6px 0}.box h3,.subh{font-size:14px}.fixc b{font-size:14.5px}.fxb b,.fixc b{font-weight:500}.fixc s{font-size:13px}.log li{font-size:13.5px}.miss{font-weight:500}
+.lkb h2,.lkh h2,.res h2{font-size:16.5px}.lkg b{font-size:27px}.lkg b small{font-weight:400;font-size:13px}.lkg h3{font-size:14px}.mn span{font-weight:400}.mn b{font-size:16px}.mn span,.mn b{padding:12px 0}.res .o{font-size:46px}.res dt{font-size:14px}.res dd{font-size:15px}
+.pl th{font-size:12px}.pl td{padding-block:12px}.pl .day,.pl .link{font-weight:400}.pl .link{font-weight:500}.pl .sm{font-size:12px}
+.kv .gy dt,.kv .gy dd{font-weight:400}summary.tr{font-weight:400}.tw .cp1{font-size:12.5px}.tw.dim .tag{min-width:92px;white-space:nowrap}.tools :is(input,select){font-size:14px}.scroll .pl{min-width:1080px}.scroll .pz{min-width:960px}
+.md .cp1{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trail{white-space:nowrap}.trail span{color:var(--mut)}.trail span.on{color:#5633c4;font-weight:600}.trail i{font-style:normal;color:#b9aec4;margin:0 5px}.fixd{color:#5633c4}
+.scroll .pl td>*,.scroll .pl td{white-space:nowrap}.scroll .pl td.trail{font-size:12.5px}.pl td .sm.fixd{font-weight:500}.scroll .pl :is(td,th){padding-inline:10px}.scroll .pl :is(td,th):first-child{padding-left:14px}
+.tools select{flex:none;text-overflow:clip;padding-right:36px}
+@media(min-width:1300px){.ph .tools{display:flex;flex:1 1 auto;flex-wrap:nowrap;justify-content:flex-end}.ph input[type=search]{flex:0 1 380px}}
+.rec .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}.rec .box .kv{border:0;padding:0}.sec .box{margin-top:16px}.sec>summary+.box{margin-top:0}.box h3{margin-bottom:8px}
+.rec .kv>.fl{display:block;height:58px;padding:9px 13px;background:#fff;border:1px solid #e9e1d8;border-radius:10px}.rec .kv>.full{grid-column:1/-1}
+.fl dt{display:flex;gap:10px;justify-content:space-between;font-size:12px;line-height:17px;white-space:nowrap}.fl dt>span{flex:none}.fl dt small{font-size:12px;overflow:hidden;text-overflow:ellipsis}.fl dd{display:flex;gap:8px;align-items:center;justify-content:space-between;line-height:21px;height:21px;white-space:nowrap}.fl dd>span{overflow:hidden;text-overflow:ellipsis}.fl .cp{flex:none;margin:0;padding:2px}
+.rec .kv>.fxd{background:#f6f2fe;border-color:#cdbff3}.fxd dd>span{color:#5633c4;font-weight:600}.rec .kv>.gy{background:none;border-style:dashed}.fl .sq{border:0;background:none;padding:0;font-size:14px;line-height:21px;color:var(--ok);font-weight:500}.fl .sq.off{color:var(--wa)}
+.fixg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fixc:last-child:nth-child(odd){grid-column:1/-1}.fixc :is(s,b,span,h3){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fixc h3{margin-bottom:3px}.fixc span{margin-top:5px}
+.rec .mini{grid-template-columns:minmax(0,1fr);gap:3px}.mini div{display:flex;gap:12px;justify-content:space-between;align-items:baseline;white-space:nowrap}.mini dd{overflow:hidden;text-overflow:ellipsis}.stp h3{white-space:nowrap}
+.trail i{margin:0 3px}.scroll .pl td.trail{font-size:12px}.scroll .pl :is(td,th){padding-inline:8px}.scroll .pl :is(td,th):first-child{padding-left:14px}
+.pp col:nth-child(1){width:7.4%}.pp col:nth-child(2){width:15.6%}.pp col:nth-child(3){width:9.9%}.pp col:nth-child(4){width:9.9%}.pp col:nth-child(5){width:22%}.pp col:nth-child(6){width:5.2%}.pp col:nth-child(7){width:15.6%}.pp col:nth-child(8){width:14.4%}
+@media(max-width:1379px){.pp .pt i{display:none}.scroll .pl td,.pl .link{font-size:12.5px}.pp .tag{font-size:12px;padding-inline:8px}.scroll .pp td:last-child{font-size:12px}.scroll .pl td.trail,.scroll .pl .sm{font-size:11.5px}.scroll .pl :is(td,th):last-child{padding-right:0}.pp col:nth-child(1){width:7.2%}.pp col:nth-child(2){width:13.8%}.pp col:nth-child(3){width:9.6%}.pp col:nth-child(4){width:9.8%}.pp col:nth-child(5){width:23.4%}.pp col:nth-child(6){width:5.2%}.pp col:nth-child(7){width:16.8%}.pp col:nth-child(8){width:14.2%}}
+@container(max-width:520px){.rec .kv,.fixg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.tr{gap:11px 12px}.tw .tr{padding-block:16px}.rh2,.tw .tr{padding-inline:18px}.tr>.md{grid-column:1/-1}.md:has(.bar){display:none}.c:empty{display:none}.bks{padding:4px 18px 20px}.stg{padding-inline:18px}.pst{padding-inline:0}.rs>div{padding:0 14px}.rs>div:first-child{padding-left:0}.part{padding-inline:18px}h1,#bar h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <span class="logo">nirvana</span>
+  <nav id="nav" aria-label="Product">
+    <button data-go="overview" id="navLive">Resolve</button>
+    <button data-go="pilot" id="navPilot">Pilot</button>
+  </nav>
+  <div class="who"><span class="chip" id="org">Radiology Associates</span><details class="me" id="me"><summary><span class="av" aria-hidden="true">KP</span><span class="nm"><b>Kim Petras</b><span>VP RCM</span></span><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg></summary>
+    <div class="ppl"><h3>Users With Access</h3><ul>
+      <li><span class="av" aria-hidden="true">KP</span><span class="nm"><b>Kim Petras</b><span>VP RCM</span></span><span class="tag pu">You</span></li>
+      <li><span class="av" aria-hidden="true">TW</span><span class="nm"><b>Tiger Woods</b><span>CFO</span></span></li>
+      <li><span class="av" aria-hidden="true">AC</span><span class="nm"><b>Anita Copay</b><span>RCM Manager</span></span></li>
+      <li><span class="av" aria-hidden="true">JN</span><span class="nm"><b>Justin Network</b><span>Director of Payer Contracting</span></span></li>
+      <li><span class="av" aria-hidden="true">BO</span><span class="nm"><b>Bill Overdue</b><span>Patient Billing Lead</span></span></li>
+    </ul></div></details></div>
+</div></header>
+<div id="bar" class="w">
+  <div class="top"><div><h1 id="ttl"></h1><p class="mut" id="subt" style="margin-top:8px"></p></div>
+    <label class="rng" id="rngw"><span class="live"><i></i>Live</span><select id="range" aria-label="Time period"></select></label></div>
+  <nav class="tabs" id="tabs" aria-label="Resolve sections"></nav>
+</div>
+<main class="w" id="app"></main>
+<footer class="w">Illustrative and confidential.</footer>
+
+<script>
+{
+/* ---------- reference data ---------- */
+const API={est:'Estimate',mcd:'Medicaid',scan:'SCAN',rpa:'Portal RPA'};
+const APIN={est:'Initial check, plus suggested payer, NPI and payer downtime retries',mcd:'State Medicaid and managed Medicaid',scan:'Insurance discovery, including DeepScan for BCBS and Medicare',rpa:'Automated retrieval from the payer portal'};
+const STG={first:'First pass',sug:'Suggested payer retry',npi:'NPI retry',e5:'Payer downtime retry',mcd:'Insurance Discovery through Medicaid Endpoint',scan:'Insurance Discovery through SCAN Endpoint',rpa:'Portal RPA'};
+const PHONE='Call the payer to verify coverage when the portal has no answer';/* offered, not enabled for this customer */
+const STAPI={first:'est',sug:'est',npi:'est',e5:'est',mcd:'mcd',scan:'scan',rpa:'rpa'};
+const FIX={act:'Active coverage recovered',cob:'Coordination of benefits corrected',pay:'Payer corrected',dem:'Patient demographics corrected',ipa:'Third party administrator identified',npi:'Credentialing error surfaced',rty:'Recovered on automated retry'};
+const ERR={act:'Inactive policy on file',cob:'Incorrect coordination of benefits',pay:'Wrong payer submitted',dem:'Incorrect patient demographics',ipa:'Third party administrator not identified',npi:'Provider credentialing error',rty:'Payer system unavailable'};
+const FIXD={act:'',cob:'',pay:'',dem:'',ipa:'Claim routed to the administrator in place of the health plan',npi:'Eligibility recovered under backup group NPI',rty:'Payer downtime retry returned a complete response'};
+const RISK={act:['High','hi'],cob:['Medium','wa'],pay:['High','hi'],dem:['Medium','wa'],ipa:['Medium','wa'],npi:['Medium','wa'],rty:['Low','ok']};/* denial risk if left uncorrected */
+const RESP={act:['PR-27','expenses after coverage terminated'],cob:['CO-22','may be covered by another payer'],pay:['CO-109','not covered by this payer'],dem:['CO-31','patient not identified as insured'],ipa:['CO-109','not covered by this payer'],npi:['CO-B7','provider not eligible for this service'],rty:['AAA 42','payer unable to respond']};/* most common denial or rejection */
+const FIRST={A:['200 Active','ok'],I:['200 Inactive',''],'404':['404 Not found','wa'],'400p':['400 Wrong payer','wa'],'400n':['400 NPI','wa'],'5xx':['5xx Payer down','wa'],'206':['206 Partial','wa']};
+const why=p=>p.f=='I'&&p.st.some(c=>c.res=='~')?'IP':p.f;/* why a record is still open */
+const OPEN={act:'IP',cob:'206',pay:'400p',dem:'404',npi:'400n',rty:'5xx'};/* error type each open reason belongs to */
+const LEFT={I:'Inactive, no other coverage found',IP:'Active coverage found, details incomplete','404':'Member not found','400p':'Payer not identified','400n':'NPI not credentialed','5xx':'Payer system down, no response after retry','206':'Policy details incomplete'};
+const MISS=[['Member ID',45],['Effective date',25],['Group number',18],['Plan name',12]],low=s=>s[0].toLowerCase()+s.slice(1);/* detail absent from a 206 response, sample split */
+const TODO={I:'Ask the patient for updated insurance',IP:'Call the payer for the missing member ID','206':'Call the payer for the missing policy detail','400p':'Confirm the payer with the patient','404':'Confirm member ID and birth date','400n':'Confirm enrollment with the payer','5xx':'Rerun once the payer is back online'};
+const REV={I:5,IP:3,'404':5,'400p':5,'400n':3,'5xx':3,'206':3};/* estimated manual minutes per record left open */
+const LTAG={I:'Inactive coverage',IP:'Details incomplete','404':'Member not found','400p':'Payer not identified','400n':'NPI not credentialed','5xx':'Payer did not respond','206':'Details incomplete'};
+/* share of records, first result, later steps (+ found, - not found, ~ partial), fix, detail */
+const T=[[68.4,'A'],[1.2,'A','','ipa'],[1,'A','','dem','Member ID'],[.6,'A','','dem','Date of birth'],[.4,'A','','dem','Subscriber'],
+[3.2,'I','mcd+','act'],[4,'I','mcd- scan+','act'],[1.8,'I','mcd- scan~ rpa+','act'],[4.9,'I','mcd- scan-'],
+[1.4,'404','mcd+','pay','Medicaid MCO'],[.3,'404','mcd- scan+','dem','Member ID'],[.4,'404','mcd- scan~ rpa+','dem','Member ID'],[.1,'404','mcd- scan-'],[.2,'404','mcd- scan~ rpa-'],
+[2.3,'400p','sug+','pay','Commercial payer'],[.8,'400p','sug- mcd- scan+','pay','Medicare Advantage'],[.5,'400p','sug- mcd- scan-'],
+[1,'400n','npi+','npi'],[.2,'400n','npi- npi-'],[1.4,'5xx','e5+','rty'],[.2,'5xx','e5- mcd- scan-'],
+[.4,'206','scan+','cob','Primary policy'],[.1,'206','mcd+','cob','Secondary policy'],[.5,'206','scan~ rpa+','cob','Primary policy'],[.1,'206','scan~'],[.2,'206','scan~ rpa-'],[1.8,'I','mcd- scan- rpa-'],[1,'A','','cob','Primary policy'],[.8,'A','','cob','Secondary policy'],[.8,'I','mcd- scan~ rpa-']]
+.map(t=>({p:t[0],f:t[1],s:t[2]?t[2].split(' ').map(x=>[x.slice(0,-1),x.slice(-1)]):[],fix:t[3]||'',sub:t[4]||''}));
+const MCR='Medicare Part B (Novitas)',MCD='Texas Medicaid (TMHP)',HUM='Humana Gold Plus HMO';
+const PAY=[['UnitedHealthcare Choice Plus',17],[MCR,16],['BCBS of Texas Blue Choice PPO',16],['Aetna Choice POS II',11],[MCD,11],['Cigna Open Access Plus',9],[HUM,8],['Molina Healthcare of Texas STAR',4],['TRICARE Prime West',4],['Ambetter from Superior HealthPlan',4]];
+const COM=['UnitedHealthcare Choice Plus','BCBS of Texas Blue Choice PPO','Aetna Choice POS II','Cigna Open Access Plus'],MCO=['Molina Healthcare of Texas STAR','UnitedHealthcare Community Plan STAR+PLUS','Wellpoint Texas STAR'],MA=[HUM,'Aetna Medicare Premier PPO','AARP Medicare Advantage (UnitedHealthcare)'],IPA=['Harbor Valley Administrators','Summit Benefit Administrators','Lakeside Claims Administrators'];
+/* celebrity stand-ins for patients, with their public birthdays; every record around them is invented */
+const CEL=`Travis Scott 04/30/1991|Kylie Jenner 08/10/1997|Snoop Dogg 10/20/1971|Martha Stewart 08/03/1941|Taylor Swift 12/13/1989|Danny DeVito 11/17/1944|Rihanna 02/20/1988|Nicolas Cage 01/07/1964|Kim Kardashian 10/21/1980|Shaquille O'Neal 03/06/1972|Dolly Parton 01/19/1946|Drake 10/24/1986|Guy Fieri 01/22/1968|Britney Spears 12/02/1981|Keanu Reeves 09/02/1964|Cardi B 10/11/1992|Gordon Ramsay 11/08/1966|Paris Hilton 02/17/1981|Dwayne Johnson 05/02/1972|Lady Gaga 03/28/1986|Justin Bieber 03/01/1994|Oprah Winfrey 01/29/1954|Kevin Hart 07/06/1979|Selena Gomez 07/22/1992|LeBron James 12/30/1984|Ariana Grande 06/26/1993|Tom Cruise 07/03/1962|Billie Eilish 12/18/2001|Samuel L. Jackson 12/21/1948|Jennifer Lopez 07/24/1969|Ben Affleck 08/15/1972|Matt Damon 10/08/1970|Zendaya 09/01/1996|Arnold Schwarzenegger 07/30/1947|Nicki Minaj 12/08/1982|Lil Wayne 09/27/1982|Serena Williams 09/26/1981|Brad Pitt 12/18/1963|Jennifer Aniston 02/11/1969|Post Malone 07/04/1995|Adele 05/05/1988|Leonardo DiCaprio 11/11/1974|Katy Perry 10/25/1984|Bad Bunny 03/10/1994|George Clooney 05/06/1961|Miley Cyrus 11/23/1992|Will Smith 09/25/1968|Harry Styles 02/01/1994|Ryan Reynolds 10/23/1976|Ed Sheeran 02/17/1991`.split('|').map(s=>[s.slice(0,-11),s.slice(-10)]);
+const who=(p,i)=>{const c=CEL[(i%CEL.length+CEL.length)%CEL.length];p.name=c[0];p.dob=c[1];return p};
+
+/* office, share of first-pass records, share of all other records */
+const OFF=[['Houston Heights',26,22],['Sugar Land',21,20],['The Woodlands',18,15],['Katy',14,18],['Pearland',12,12],['Cypress',9,13]];
+
+/* ---------- sample data: one record per patient, every total is counted from these ---------- */
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const LAT={est:[1.4,2.6],mcd:[1.9,3.2],scan:[6,11],rpa:[65,34]};
+function missing(seed){const r=rng(seed+11);r();let x=r()*100;for(const m of MISS)if((x-=m[1])<0)return m[0];return MISS[0][0]}
+function office(seed,f){const r=rng(seed+23);r();let x=r()*100;for(const o of OFF)if((x-=o[f=='A'?1:2])<0)return o[0];return OFF[0][0]}
+function mk(seed,day,ti){
+  const r=rng(seed);r();
+  let t=T[ti];if(!t){let x=r()*100;t=T[0];for(const c of T){if((x-=c.p)<0){t=c;break}}}
+  let sent,x=r()*100;for(const p of PAY){sent=p[0];if((x-=p[1])<0)break}
+  let fin=sent,ipa='',sec='';
+  const com=pick(r,COM),com2=COM[(COM.indexOf(com)+1+Math.floor(r()*3))%4];
+  if(t.fix=='act'){sent=com;fin=t.s[0][1]=='+'?pick(r,MCO):r()<.4?pick(r,MA):com2}
+  else if(t.sub=='Medicaid MCO'){sent=MCD;fin=pick(r,MCO)}
+  else if(t.sub=='Medicare Advantage'){sent=MCR;fin=pick(r,MA)}
+  else if(t.sub=='Commercial payer'){sent=com;fin=com2}
+  else if(t.fix=='cob'){sent=com;fin=t.s[0]?.[0]=='mcd'?pick(r,MCO):r()<.5?MCR:com2;if(t.sub=='Secondary policy'){sec=fin;fin=sent}}
+  else if(t.fix=='ipa'){ipa=pick(r,IPA);sent=fin=r()<.5?HUM:com}
+  const call=(stg,res)=>{const a=STAPI[stg],l=LAT[a];return{stg,api:a,res,lat:l[0]+l[1]*r()*r()*1.6+(stg=='e5'?15:0)+(res=='5xx'?6:0)}};
+  const st=[call('first',t.f)];for(const s of t.s)st.push(call(s[0],s[1]));
+  const won=t.f=='A'?'first':(t.s.find(s=>s[1]=='+')||[''])[0];
+  return who({id:seed.toString(36),seed,day,f:t.f,fix:t.fix,sub:t.sub,sent,fin,ipa,sec,st,ok:!!won,won,mid:'W'+String(Math.floor(r()*9e8+1e8)),lat:st.reduce((a,b)=>a+b.lat,0),miss:t.f=='206'?missing(seed):'',off:office(seed,t.f)},seed);
+}
+const HR=36e5,T0=Date.now(),H0=Math.floor(T0/HR);
+/* records per hour, by local hour of day */
+const VOL=[14,12,12,14,22,46,88,118,132,136,130,122,112,118,124,120,108,86,60,42,32,26,20,16];
+const recs=[];/* newest first */const byId=new Map();
+function hour(h){const d=new Date(h*HR),r=rng(h*31+7),we=d.getDay()%6==0?.22:1,n=Math.max(4,Math.round(VOL[d.getHours()]*we*(.9+r()*.2))),o=[];
+  for(let i=0;i<n;i++){const t=h*HR+(n-i-r())/n*HR;if(t<=T0)o.push(mk((h%200000)*10007+i*7919,t))}return o}
+let made=0;/* hours generated so far */
+function fill(to){for(;made<to;made++)for(const p of hour(H0-made)){recs.push(p);byId.set(p.id,p)}}
+fill(24*31);
+/* newest records alternate between first pass and each recovery step; records only trade places, so totals hold */
+const MIX=['rpa','scan','sug','mcd','npi','rpa','e5','scan','mcd',''];/* '' = manual review */
+{const end=Math.max(400,recs.findIndex(p=>p.day<T0-6*HR));
+for(let i=0;i<40;i++){const w=i%2?MIX[(i>>1)%MIX.length]:'first',a=recs[i];if(a.won==w)continue;
+  for(let j=i+1;j<end;j++){const b=recs[j];if(b.won!=w)continue;const d=a.day;a.day=b.day;b.day=d;recs[i]=b;recs[j]=a;break}}}
+for(let i=0;i<CEL.length;i++)who(recs[i],i);/* no repeats among the newest records */
+
+/* ---------- state ---------- */
+const A0={est:.18,mcd:.18,scan:.4,rpa:1,hr:25,claim:175,lost:30,act:14,cob:12,pay:10,dem:6,ipa:6,npi:3,rty:3};
+const RG={6:['Last 6 hours',6,1],24:['Last 24 hours',24,3],168:['Last 7 days',168,24],720:['Last 30 days',720,24],1440:['Last 60 days',1440,24],2160:['Last 90 days',2160,24]};
+let st={v:'overview',range:'2160',r90:1,a32:1,roi:'sum',q:'',fo:'all',fs:'',fp:'',fl:'',pg:0,pid:'',rep:0,back:'patients',A:{...A0},S:{intent:'recall',sug:1,npi:1,e5:1,mcd:1,scan:1,rpa:1,wait:'15',npis:'2',work:1,hook:1}};
+const app=document.getElementById('app'),$=s=>app.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const N=x=>Math.round(x).toLocaleString('en-US'),P=(a,b)=>{const x=b?a/b*100:0;return x>0&&x<.5?'&lt;1%':Math.round(x)+'%'},UP=a=>a.n?Math.round(a.ok/a.n*100)-Math.round(a.first/a.n*100)+'%':'0%';/* UP: gain over first pass, so the rounded parts add up */
+const M=x=>'$'+N(x),M2=x=>'$'+x.toFixed(2),S=x=>x>=60?Math.floor(x/60)+'m '+Math.round(x%60)+'s':x.toFixed(1)+'s';
+const D=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'}),H=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),DT=t=>D(t)+', '+H(t);
+const q=(a,p)=>{if(!a.length)return 0;a.sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.floor(a.length*p))]};
+const inRange=(R=st.range)=>{fill(+R+1);const c=Date.now()-R*HR;let a=0,b=recs.length;while(a<b){const m=a+b>>1;recs[m].day>=c?a=m+1:b=m}return recs.slice(0,a)};
+const rangeName=()=>RG[st.range][0].toLowerCase();
+
+/* ---------- totals ---------- */
+let cache={};
+const blank=()=>({n:0,ok:0,first:0,fixed:0,fix:{},sub:{},won:{},tried:{},code:{},left:{},calls:{},bill:{},step:{},lat:{},all:[],pay:{},off:{},ncalls:0,denial:0,bins:new Map()});
+const inc=(o,k)=>o[k]=(o[k]||0)+1;
+function add(a,p,bs,live){a.n++;
+  inc(a.code,p.f);if(p.f=='A')a.first++;if(!live)a.all.push(p.lat);
+  const rk=p.ok?!!p.fix:why(p)!='I',y=a.pay[p.sent]||(a.pay[p.sent]={n:0,f:0,o:0,r:0});y.n++;if(rk)y.r++;if(p.f=='A')y.f++;
+  const z=a.off[p.off]||(a.off[p.off]={n:0,f:0,o:0,r:0});z.n++;if(rk)z.r++;if(p.f=='A')z.f++;
+  if(p.ok){a.ok++;y.o++;z.o++;inc(a.won,p.won);if(p.fix){a.fixed++;inc(a.fix,p.fix);if(p.sub)inc(a.sub,p.sub);if(p.fix=='act')inc(a.sub,'aw|'+p.won);if(p.fix=='ipa')inc(a.sub,'tp|'+p.ipa);if(p.fix=='npi')inc(a.sub,'np|'+p.off);if(p.fix=='rty')inc(a.sub,'dn|'+p.sent);if(p.fix=='pay')inc(a.sub,'pf|'+p.sent+' → '+p.fin);if(p.fix!='rty'&&p.fix!='npi')a.denial++}}else{inc(a.left,why(p));if(p.miss)inc(a.sub,'ms|'+p.miss)}
+  const seen={};
+  for(const c of p.st){a.ncalls++;inc(a.calls,c.api);if(billed(c)){inc(a.bill,c.api);inc(a.step,c.stg)}if(!live)(a.lat[c.api]||(a.lat[c.api]=[])).push(c.lat);if(!seen[c.stg]){seen[c.stg]=1;inc(a.tried,c.stg)}}
+  if(bs){const k=bs==24?new Date(p.day).setHours(0,0,0,0):Math.floor(p.day/HR/bs)*bs*HR;let b=a.bins.get(k);if(!b)a.bins.set(k,b={d:k,n:0,f:0,o:0});b.n++;if(p.f=='A')b.f++;if(p.ok)b.o++}}
+function agg(list,bs){const a=blank();for(const p of list)add(a,p,bs);a.p50=q(a.all,.5);a.p95=q(a.all,.95);a.ql={};for(const k in a.lat)a.ql[k]=[q(a.lat[k],.5),q(a.lat[k],.95)];a.all=a.lat=null;return a}
+const billed=c=>!(c.res=='5xx'||(c.stg=='e5'&&c.res=='-'));
+const cur=(R=st.range)=>cache[R]||(cache[R]=agg(inRange(R),RG[R][2]));
+function roi(a){const A=st.A,o={sp:{}};o.spend=0;for(const k in API){o.sp[k]=(a.bill[k]||0)*A[k];o.spend+=o.sp[k]}
+  o.hrs=0;o.h={};for(const k in FIX){o.h[k]=(a.fix[k]||0)*A[k]/60;o.hrs+=o.h[k]}
+  o.labor=o.hrs*A.hr;o.gross=a.denial*A.claim;o.prot=o.gross*A.lost/100;o.rx=o.spend?o.prot/o.spend:0;o.lx=o.spend?o.labor/o.spend:0;return o}
+const DENY=[5.5,1.3];/* eligibility-related denial rate before and with Nirvana, placeholder */
+
+/* ---------- shared pieces ---------- */
+const seg=(act,cur,opts,label)=>`<div class="seg" role="group" aria-label="${label}">${opts.map(o=>`<button data-${act}="${o[0]}" aria-pressed="${o[0]==cur}">${o[1]}</button>`).join('')}</div>`;
+const bar=(x,max)=>`<div class="bar" aria-hidden="true"><i style="width:${max?Math.max(1,x/max*100):0}%"></i></div>`;
+const tag=(t,c='')=>`<span class="tag ${c}">${t}</span>`;
+const finalTag=p=>p.ok?tag('Complete','ok'):tag(LTAG[why(p)],why(p)=='I'?'':'wa');
+const howTag=p=>!p.ok?'<span class="mut">Manual review</span>':p.won=='first'?(p.fix?tag(FIX[p.fix],'pu'):'<span class="mut">First pass</span>'):tag({mcd:'Medicaid Endpoint',scan:'SCAN Endpoint'}[p.won]||STG[p.won],'pu');
+const path=p=>p.st.map(c=>c.stg=='first'?'Estimate':c.stg=='sug'?'Suggested payer':c.stg=='npi'?'NPI retry':c.stg=='e5'?'Payer downtime retry':API[c.api]).join(' → ');
+const TABS=[['overview','Overview'],['usage','API usage'],['patients','Patients'],['roi','ROI'],['configure','Settings']];
+const HEAD={overview:['Eligibility performance',''],usage:['API usage and recovery','Volume, latency and recovery by API'],patients:['Patient records','Per Record Outcome Breakdown'],roi:['Return on investment','Calculated from contract pricing and agreed assumptions'],configure:['Settings','Changes apply to all new requests']};
+
+/* ---------- live customer views ---------- */
+const DOWN='<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg>';
+/* one table style for every list: a wide first column, then equal columns. Rows with x open to show a breakdown */
+const pillc=(b,t)=>`<p class="cp1"><b>${b}</b> ${t}</p>`;
+const tb=(w,cols,rows,c='')=>{/* w: widths of the name column and, when used, the middle column */
+  const mid=w.length>1,L=cols.slice(w.length).map(title);return`<div class="tb ${c}" style="--c:${w.map(x=>`minmax(0,${x>9?x+'px':x+'fr'})`).join(' ')} repeat(${L.length},minmax(0,1fr))"><div class="tr th"><span>${title(cols[0])}</span>${mid?`<span>${title(cols[1])}</span>`:''}${L.map(x=>`<span class="c">${x}</span>`).join('')}</div>${rows.map(o=>{const row=`<div class="c1"><h3>${o.tag||''}${title(o.h)}</h3>${o.d||''}${o.x?`<span class="bl">Breakdown${DOWN}</span>`:''}</div>${mid?`<div class="md">${o.m||''}</div>`:''}${o.c.map((v,i)=>`<div class="c" data-l="${L[i]}">${v}</div>`).join('')}`;return o.x?`<details class="tw"><summary class="tr">${row}</summary><div class="bks">${o.x}</div></details>`:`<div class="tw ${o.k||''}"><div class="tr">${row}</div></div>`}).join('')}</div>`};
+const head=(h,d,l=[],x='')=>`<div class="rh2"><div><h2>${h}</h2>${d?`<p>${d}</p>`:''}</div>${l.length?`<div class="rs">${l.map(i=>`<div><span>${title(i[0])}</span><b>${i[1]}</b></div>`).join('')}</div>`:''}${x}</div>`;
+const sct=(h,d)=>`<div class="sct"><h2>${title(h)}</h2><p>${d}</p></div>`;
+const SG={first:0,sug:1,npi:1,e5:1,mcd:2,scan:2,rpa:3},SN=['First Pass','Automated Retries','Insurance Discovery','Portal RPA','Phone Agents'];
+const stages=l=>`<ol class="stg">${l.map((x,i)=>`<li class="${x.k||''}"><span class="no">${i+1}</span><h3>${SN[i]}</h3><b>${x.v}</b><p>${x.d}</p></li>`).join('')}</ol>`;
+const mix=(t,l,a,n)=>`<div class="bkw"><h4>${title(t)}</h4>${l.map(([k,m])=>{const c=a.sub[k]||0;return`<div class="bk1"><span>${title(m)}</span>${bar(c,n)}<span class="num"><b>${N(c)}</b> / ${N(n)}</span><b class="num">${P(c,n)}</b></div>`}).join('')}</div>`;
+const PLACE=['Records','% of records','First pass','Fully automated','At denial risk','Manual review'];
+const place=(h,d,first,o,n)=>{const l=Object.entries(o).sort((x,y)=>y[1].n-x[1].n),mx=l.length?l[0][1].n:0;return`<section class="card risk">${head(h,d)}${tb([2.4,1.5],[first,'Volume',...PLACE],l.map(([k,v])=>({h:k,m:bar(v.n,mx),c:[N(v.n),P(v.n,n),P(v.f,v.n),`<b class="hl">${P(v.o,v.n)}</b>`,`<b class="hl r">${P(v.r,v.n)}</b>`,N(v.n-v.o)]})),'sl')}</section>`};
+const payers=a=>place('Payer breakdown','By the payer submitted on the record','Payer submitted',a.pay,a.n);
+const offices=a=>place('Office breakdown','By the office that submitted the record','Office',a.off,a.n);
+const V={};
+V.overview=()=>{const a=cur(),lf=a.n-a.ok;
+  const kp=(t,l)=>`<section class="kp"><h2>${t}</h2><div class="in">${l.map(x=>`<div><span>${x[0]}</span><b class="${x[3]?'ac':''}">${x[1]}</b>${x[2]?`<p>${x[2]}</p>`:''}</div>`).join('')}</div></section>`;
+  const ide=k=>(a.fix[k]||0)+(a.left[OPEN[k]]||0),ided=Object.keys(FIX).reduce((t,k)=>t+ide(k),0);
+  /* breakdowns show each part as a share of that error's own fixed total */
+  const top=(p,n=5)=>Object.keys(a.sub).filter(x=>x.startsWith(p)).sort((x,y)=>a.sub[y]-a.sub[x]).slice(0,n).map(x=>[x,x.slice(3)]),bd=(t,l,k)=>mix(t,l,a,a.fix[k]||0);
+  const subs={
+    act:bd('Where active coverage was found',['mcd','scan','rpa'].map(w=>['aw|'+w,STG[w]]),'act'),
+    cob:bd('Policy finding',[['Primary policy','Correct primary policy detected'],['Secondary policy','Additional secondary policy identified']],'cob'),
+    pay:bd('Coverage type',[['Medicaid MCO','Medicaid MCO'],['Medicare Advantage','Medicare Advantage'],['Commercial payer','Commercial']],'pay')+bd('Most common payer fixes',top('pf|'),'pay'),
+    dem:bd('Field corrected',[['Member ID','Member ID'],['Date of birth','Date of birth'],['Subscriber','Relationship to subscriber']],'dem'),
+    ipa:bd('Administrator identified',top('tp|'),'ipa'),npi:bd('Office',top('np|',6),'npi'),rty:bd('Payers most often unavailable',top('dn|'),'rty')};
+  const hrs=Object.keys(REV).reduce((t,k)=>t+(a.left[k]||0)*REV[k],0)/60;
+  return`<section class="hero"><div><div class="big">${P(a.ok,a.n)}</div><p style="font-size:18px;margin-top:12px">of records fully automated</p><p class="mut" style="margin-top:8px">${P(a.first,a.n)} on first pass, ${UP(a)} more through Resolve.</p></div>
+  <div style="position:relative" id="trend" data-keep></div></section>
+  <div class="kps">${kp('Record outcomes',[['Records processed',N(a.n),RG[st.range][0]],['Fully automated',P(a.ok,a.n),`<b>${N(a.ok)}</b> records`,1],['Manual review',P(lf,a.n),`<b>${N(lf)}</b> records`]])}${kp('Speed and API usage',[['Median response time',S(a.p50)],['P95 response time',S(a.p95)],['API calls',N(a.ncalls)],['Avg. calls per record',(a.ncalls/a.n).toFixed(2)]])}</div>
+  ${sct('Denial risk and manual review','Errors caught before the claim goes out, and the records your team still needs to work')}
+  <section class="card risk">${head(`<span class="rk0">${P(ided,a.n)}</span>⁠ of Records at Risk of Denial or Rejection`,'Errors found before the claim was submitted',[['Identified',N(ided)],['Fixed',N(a.fixed)],['% fixed',P(a.fixed,ided)]])}
+  ${tb([2.6,312],['Error','Expected code','Identified','% of records','Fixed','% fixed','Denial risk'],Object.keys(FIX).map(k=>{const f=a.fix[k]||0,t=ide(k);return{h:ERR[k],m:pillc(RESP[k][0],RESP[k][1][0].toUpperCase()+RESP[k][1].slice(1)),c:[`<b class="hd1">${N(t)}</b>`,P(t,a.n),N(f),P(f,t),tag(...RISK[k])],x:subs[k]}}))}
+  <p class="note">Excludes ${N(a.left.I||0)} inactive records where no other coverage was found. These are listed under manual review.</p></section>
+  <section class="card risk">${head('Records Requiring Manual Review','What is still open, and what your team should do next',[['Records',N(lf)],['% of records',P(lf,a.n)],['Est. total time',N(hrs)+' hrs']])}
+  ${tb([2.7,292],['Reason','Next step','Records','% of records','Time per fix','Total time'],Object.keys(LEFT).filter(k=>a.left[k]).sort((x,y)=>a.left[y]-a.left[x]).map(k=>({h:LEFT[k],m:`<p class="cp1">${TODO[k]}</p>`,c:[N(a.left[k]),P(a.left[k],a.n),REV[k]+' min',N(a.left[k]*REV[k]/60)+' hrs'],x:k=='206'?mix('Missing detail',MISS.map(([m])=>['ms|'+m,m]).sort((x,y)=>(a.sub[y[0]]||0)-(a.sub[x[0]]||0)),a,a.left[k]):''})))}
+  <div class="more"><button class="btn lt" data-open="open">View records</button></div></section>
+  ${sct('Additional insights','How performance and denial risk vary by payer and office')}
+  ${payers(a)}${offices(a)}
+  `};
+
+V.usage=()=>{const a=cur(),o=roi(a),ks=Object.keys(STG).slice(1),rec=a.ok-a.first,ql=k=>a.ql[k]||[0,0];
+  const won=i=>ks.filter(k=>SG[k]==i).reduce((t,k)=>t+(a.won[k]||0),0),w1=won(1),w2=won(2),w3=won(3),about=Object.fromEntries(STEPS.map(x=>[x[0],x[2]]));
+  return`<section class="card risk">${head(`${P(a.first,a.n)} (${N(a.first)}) recovered upon first pass`,`<b style="color:var(--ink)">${UP(a)} boost in automation</b> (to ${P(a.ok,a.n)} overall) through the stages below`)}
+  ${stages([{v:P(a.first,a.n),d:`${N(a.first)} records complete`,k:'on'},{v:P(a.first+w1,a.n),d:`+${N(w1)} records`,k:'on'},{v:P(a.first+w1+w2,a.n),d:`+${N(w2)} records`,k:'on'},{v:P(a.ok,a.n),d:`+${N(w3)} records`,k:'on end'},{v:'Not enabled',d:'Calls the payer directly',k:'off'}])}
+  <p class="note">Each percentage is the running share of records completed by the end of that stage.</p></section>
+  <section class="card risk">${head('Results by Recovery Step','How each step after the first pass performed',[['Records recovered',N(rec)]])}
+  ${tb([3.6,1.7],['Recovery step','Share of recoveries','% of recoveries','Attempted','Recovered','Recovery rate'],[...ks.map(k=>({tag:`<span class="sn">Stage ${SG[k]+1}</span>`,h:STG[k],d:`<p class="ds">${about[k]}</p>`,m:bar(a.won[k]||0,rec),c:[P(a.won[k]||0,rec),N(a.tried[k]||0),N(a.won[k]||0),P(a.won[k]||0,a.tried[k]||0)]})),{tag:'<span class="sn off">Stage 5</span>',h:'Phone agents',d:`<p class="ds">${PHONE}</p>`,k:'dim',c:['','','',tag('Not enabled')]}])}</section>
+  <section class="card risk">${head('Usage by API','Calls that return a 5xx error are not billed',[['Median response time',S(a.p50)],['P95 response time',S(a.p95)],['Total spend',M(o.spend)]])}
+  ${tb([1.2,290],['API','What it covers','Calls','Share of calls','Median latency','P95 latency','Price per call','Spend'],Object.keys(API).map(k=>({h:API[k],m:`<p class="ds">${APIN[k]}</p>`,c:[N(a.calls[k]||0),P(a.calls[k]||0,a.ncalls),S(ql(k)[0]),S(ql(k)[1]),M2(st.A[k]),M(o.sp[k])]})))}</section>
+  `};
+
+const trail=p=>p.st.length<2?`<span class="${p.ok&&p.fix?'on':'off'}">First Pass</span>`:path(p).split(' → ').map((x,i,a)=>`<span class="${p.ok&&i==a.length-1?'on':'off'}">${title({'Suggested payer':'Payer retry','Payer downtime retry':'5xx retry'}[x]||x)}</span>`).join('<i>→</i>');
+const SHORT={act:'Coverage Recovered',cob:'COB Corrected',pay:'Payer Corrected',dem:'Demographics Corrected',ipa:'TPA Identified',npi:'Credentialing Error',rty:'Recovered on Retry'};
+const brief=n=>n.replace('UnitedHealthcare Community Plan','UHC Community').replace('AARP Medicare Advantage (UnitedHealthcare)','AARP Medicare Advantage').replace('UnitedHealthcare Choice','UHC Choice').replace('Molina Healthcare of Texas','Molina Texas').replace('BCBS of Texas','BCBS TX').replace('Ambetter from Superior HealthPlan','Ambetter Superior'),SSTG=k=>({mcd:'Medicaid Endpoint',scan:'SCAN Endpoint'}[k]||title(STG[k]));
+const initials=n=>esc(n.split(' ').map(x=>x[0]).slice(0,2).join(''));
+let flt=[];
+function filter(){const s=st.q.trim().toLowerCase();flt=inRange().filter(p=>(st.fo=='all'||(st.fo=='fixed'?p.ok&&p.fix:st.fo=='open'?!p.ok:p.ok&&!p.fix))&&(!st.fs||p.won==st.fs)&&(!st.fp||p.sent==st.fp)&&(!st.fl||p.off==st.fl)&&(!s||p.name.toLowerCase().includes(s)||p.mid.toLowerCase().includes(s)))}
+const PG=20;
+function plist(){filter();const pages=Math.max(1,Math.ceil(flt.length/PG));st.pg=Math.min(st.pg,pages-1);const sl=flt.slice(st.pg*PG,st.pg*PG+PG);
+  const W=[['Processed'],['Patient'],['Office'],['Outcome'],['Recovery path'],['Latency'],['Payer submitted'],['Fix identified']];
+  return`<div class="scroll"><table class="pl pp"><colgroup>${W.map(()=>'<col>').join('')}</colgroup><thead><tr>${W.map(w=>`<th class="${w[2]||''}">${title(w[0])}</th>`).join('')}</tr></thead><tbody>${sl.map(p=>`<tr data-p="${p.id}"><td><div class="day">${D(p.day)}</div><div class="sm mut">${H(p.day)}</div></td><td><div class="pt"><i aria-hidden="true">${initials(p.name)}</i><div><button class="link">${esc(p.name)}</button><div class="sm mut">${esc(p.dob)}</div></div></div></td><td>${p.off}</td><td>${p.ok?tag('Complete','ok'):tag('Manual Review','wa')}</td><td class="trail">${trail(p)}</td><td>${S(p.lat)}</td><td title="${esc(p.sent)}"><div>${brief(p.sent)}</div>${p.ok&&p.fin!=p.sent?`<div class="sm fixd">→ ${brief(p.fin)}</div>`:p.ok&&p.sec?`<div class="sm fixd">+ ${brief(p.sec)}</div>`:''}</td><td>${p.ok&&p.fix?`<div class="day">${SHORT[p.fix]}</div>${p.sub?`<div class="sm mut">${title(p.sub)}</div>`:''}`:`<span class="mut">${p.ok?'None':title(LTAG[why(p)])}</span>`}</td></tr>`).join('')||'<tr><td colspan="8">No records match these filters.</td></tr>'}</tbody></table></div>
+  <div class="tools" style="margin:16px 0 0;align-items:center"><button class="btn lt" data-pg="-1" ${st.pg?'':'disabled'}>Previous</button><span class="mut">Page ${st.pg+1} of ${N(pages)}</span><button class="btn lt" data-pg="1" ${st.pg<pages-1?'':'disabled'}>Next</button></div>`}
+V.patients=()=>{const l=plist();return`<section class="card"><div class="hd ph"><div><h2 id="pc">${N(flt.length)} records</h2><p class="mut sm">Select a record to open its full page</p></div><div class="tools"><input type="search" id="q" placeholder="Search name or member ID" aria-label="Search name or member ID" value="${esc(st.q)}">
+  <select id="fo" aria-label="Outcome">${[['all','All outcomes'],['fixed','Corrected or recovered'],['clean','Complete, no correction'],['open','Manual review required']].map(o=>`<option value="${o[0]}" ${o[0]==st.fo?'selected':''}>${o[1]}</option>`).join('')}</select>
+  <select id="fs" aria-label="Recovery step"><option value="">All recovery steps</option>${Object.keys(STG).map(k=>`<option value="${k}" ${k==st.fs?'selected':''}>${STG[k]}</option>`).join('')}</select>
+  <select id="fp" aria-label="Payer"><option value="">All payers</option>${PAY.map(p=>`<option ${p[0]==st.fp?'selected':''}>${p[0]}</option>`).join('')}</select>
+  <select id="fl" aria-label="Office"><option value="">All offices</option>${OFF.map(o=>`<option value="${o[0]}" ${o[0]==st.fl?'selected':''}>${o[0]}</option>`).join('')}</select></div></div><div id="plist">${l}</div></section>`};
+
+/* ---------- one patient ---------- */
+/* provider numbers fail the NPI check digit on purpose, so none can belong to a real provider */
+const SITE={'Houston Heights':['77008','1341672110'],'Sugar Land':['77479','1684038854'],'The Woodlands':['77380','1445195683'],'Katy':['77494','1237418404'],'Pearland':['77584','1948366946'],'Cypress':['77433','1374256958']},NPI2=['1351034993','1152470051'];
+const kind=n=>/TMHP/.test(n)?'State Medicaid':/STAR/.test(n)?'Medicaid Managed Care':/Part B/.test(n)?'Original Medicare':/Gold Plus/.test(n)?'Medicare Advantage HMO':/Medicare/.test(n)?'Medicare Advantage PPO':/TRICARE/.test(n)?'TRICARE Prime':/Ambetter/.test(n)?'Marketplace HMO':/POS/.test(n)?'Commercial POS':'Commercial PPO';
+/* demo-only people and places: addresses are placeholders, clinicians and subscribers are invented */
+const DOC=['Nora Whitcombe, MD','Alan Prewitt, MD','Teresa Oakhurst, MD','Owen Larkfield, MD','Priscilla Dunmore, MD','Victor Hallstead, MD'],PCP=[['Elise Farnham, MD','1450545269','Bayou Primary Care'],['Conrad Bellweather, MD','1149374246','Westfork Family Medicine'],['Imani Thornbury, MD','1925905072','Cedar Bend Internal Medicine']],GRP=['Gulfline Logistics','Brazos Valley Supply','Lone Oak Manufacturing','Port City Credit Union'];
+const SEX=Object.fromEntries([...'MFMFFMFMFMFMMFMFMFMFMFMFMFMFMFMMFMFMFMFMFMFMMFMMMM'].map((g,i)=>[CEL[i]?.[0],g=='M'?'Male':'Female']));
+const typ=k=>/HMO/.test(k)?'HMO':/PPO/.test(k)?'PPO':/POS/.test(k)?'POS':/Managed/.test(k)?'Managed Medicaid':/State/.test(k)?'Fee-for-service Medicaid':/TRICARE/.test(k)?'TRICARE':'Fee-for-service Medicare';
+function elig(p){const r=rng(p.seed+41);r();const y=new Date(p.day).getFullYear(),k=kind(p.fin),two=n=>String(n).padStart(2,'0'),dig=n=>Array.from({length:n},()=>Math.floor(r()*10)).join(''),nid=()=>'W'+(1+Math.floor(r()*9))+dig(8),pub=/Medicaid|Original|TRICARE/.test(k),dep=p.sub=='Subscriber';
+  const e={kind:k,type:typ(k),mid:p.fin!=p.sent||p.sub=='Member ID'?nid():p.mid,mid2:nid(),grp:pub?'Not applicable':dig(6),gname:pub?'Not applicable':/Advantage|Market/.test(k)?'Individual plan':pick(r,GRP),begin:/Medicaid/.test(k)?two(1+Math.floor(r()*8))+'/01/'+y:'01/01/'+y,end:/Original/.test(k)?'No end date':'12/31/'+y,rel:dep?(r()<.5?'Spouse':'Dependent'):'Self',addr:(100+Math.floor(r()*89)*10)+' Example Street'};
+  let ded=0,left=0,co=0,max=0;const c=r(),u=r(),o=r(),w=r();
+  if(/Original/.test(k)){ded=283;left=u<.5?0:Math.round(ded*u);co=20;max=null}
+  else if(/Advantage/.test(k)){co=20;max=3900+Math.round(o*28)*100}
+  else if(!/Medicaid/.test(k)){ded=[500,1000,1500,2500][Math.floor(c*4)];left=u<.45?0:Math.round(ded*(u-.45));co=[10,20,20,30][Math.floor(o*4)];max=ded+2500+Math.round(c*30)*100}
+  const rem=max===null?null:Math.round((max-(ded-left))*(.35+w*.6)),cl=st.A.claim,share=l=>Math.min(cl,l)+Math.max(0,cl-l)*co/100,own=share(left);
+  let n=0,m=rem,l=left;if(m)while(m>0&&n<5000){m-=share(l);l=Math.max(0,l-cl);n++}
+  const pa=/Original|State/.test(k)?'Not required':w<.5?'Required for MRI and CT':'Not required';
+  return Object.assign(e,{ben:/Medicaid/.test(k)?'Covered in full':ded?'Coinsurance after deductible':'Coinsurance',ded:M(ded),left:M(left),co:co+'%',cop:'$0',max:max===null?'No maximum':M(max),rem:rem===null?'No maximum':M(rem),own:M2(own),pays:M2(cl-own),vd:left?String(Math.ceil(left/cl)):'Deductible met',vo:rem===null?'No maximum':max?String(n):'Not applicable',qmb:/Original/.test(k)?'No':'Not applicable',pa,tco:co+'%',tcop:'$0',tben:/Medicaid/.test(k)?'Covered in full':'Coinsurance',town:M2(75*co/100),pcp:pick(r,PCP),term:['06/30','07/31','08/31','09/30'][Math.floor(o*4)]+'/'+y,
+    alt:pick(r,COM.filter(x=>x!=p.sent))})}
+/* every field Resolve changed, with what was submitted and what was verified */
+function fixes(p,e,site){const F=[],a=(k,f,from,to)=>F.push({k,f,from,to}),npi=NPI2[p.st.filter(c=>c.stg=='npi').length-1]||NPI2[0];
+  if(!p.ok)return F;
+  if(p.fix=='act')a('cov','Coverage status','Ended '+e.term,'Active');
+  if(p.fin!=p.sent){a('payer',p.fix=='cob'?'Primary payer':'Payer',p.sent,p.fin);a('mid','Member ID',p.mid,e.mid);if(kind(p.sent)!=e.kind)a('plan','Plan type',kind(p.sent),e.kind)}
+  if(p.sub=='Member ID'&&p.fin==p.sent)a('mid','Member ID',p.mid,e.mid);
+  if(p.sub=='Date of birth')a('dob','Date of birth',badDob(p),p.dob);
+  if(p.sub=='Subscriber'){a('rel','Relationship to subscriber','Self',e.rel);a('sname','Subscriber name',p.name,'Jordan Ellisworth')}
+  if(p.fix=='cob'){if(p.sec){a('apay','Additional policy payer','None submitted',p.sec);a('amid','Additional policy member ID','None submitted',e.mid2)}else a('apay','Additional policy payer','None submitted',p.sent)}
+  if(p.fix=='ipa'){a('tpa','Third party administrator','None submitted',p.ipa);a('route','Claim routing',p.sent,p.ipa)}
+  if(p.fix=='npi')a('npi','Provider NPI',site[1],npi);
+  if(p.f!='A')a('resp','Eligibility response',FIRST[p.f][0],'200 Active');
+  return F}
+const badDob=p=>{const[m,d,y]=p.dob.split('/');return m+'/'+d+'/'+(+y+(p.seed%2?1:-1))};
+function say(p,c){const f=esc(p.sec||p.fin);
+  if(c.stg=='first')return{A:['Coverage confirmed <b>active</b> with all fields returned.'+(p.fix=='ipa'?` Benefits are managed by <b>${p.ipa}</b>, so the claim should be routed to that administrator.`:p.fix=='dem'?` The payer returned a corrected <b>${p.sub=='Subscriber'?'relationship to subscriber':p.sub.toLowerCase()}</b>, now applied to the record.`:p.fix=='cob'?` <b>${f}</b> was identified as ${p.sec?'an additional secondary policy and added to the record.':`the primary policy, so ${p.sent} moves to secondary.`}`:''),'ok'],
+    I:[`${p.sent} policy is <b>inactive</b>. Initiating search for alternate active coverage.`,'wa'],'404':[`${p.sent} returned <b>404, member not found</b>. The member ID or payer may be incorrect.`,'wa'],'400p':[`${p.sent} returned <b>400</b> and suggested a different payer.`,'wa'],'400n':[`${p.sent} returned <b>400</b>. The provider NPI is not credentialed with this payer.`,'wa'],'5xx':[`${p.sent} is <b>down (5xx)</b>. Waiting ${st.S.wait} seconds, then retrying.`,'wa'],'206':[`Coverage is active, but another policy was detected and its <b>${low(p.miss||'Member ID')} is missing</b>.`,'wa']}[p.f];
+  const g=c.res=='+',m=c.res=='~';
+  const done=`Outcome: <b>complete</b>.`;
+  if(c.stg=='sug')return g?[`Retried with the suggested payer, <b>${f}</b>. ${done}`,'ok']:['Retried with the suggested payer. No match.','wa'];
+  if(c.stg=='npi')return g?[`Retried with a backup NPI from the same group. ${done}`,'ok']:['Retried with a backup NPI. Not credentialed.','wa'];
+  if(c.stg=='e5')return g?[`Payer system restored. ${done}`,'ok']:['Payer remains unavailable. Checking Medicaid and SCAN in parallel.','wa'];
+  if(c.stg=='mcd')return g?[`Found active Medicaid and identified the managed care plan, <b>${f}</b>. ${done}`,'ok']:['No active Medicaid coverage in the patient’s state.',''];
+  if(c.stg=='scan')return g?[(p.fix=='cob'?`<b>${f}</b> is the primary policy. ${p.sent} moves to secondary. `:p.fix=='dem'?`Found the active ${f} policy under a <b>different member ID</b> and corrected it. `:`Found active coverage with <b>${f}</b>. `)+done,'ok']:m?[`Found an active policy, but the response has no ${low(p.miss||'Member ID')}. Escalating to the payer portal.`,'wa']:['Searched supported payers. No other active coverage.',''];
+  return g?[`Retrieved the missing details from the payer portal${p.fix=='cob'?`. <b>${f}</b> confirmed as primary`:p.fix=='act'?` for <b>${f}</b>`:''}. ${done}`,'ok']:c.res=='run'?['Accessing the payer portal and retrieving eligibility details…','run']:[why(p)=='IP'?'The portal did not return the missing member ID for the active policy.':p.f=='I'?'The portal confirms the policy has terminated. No other coverage is listed.':'The portal has no matching record for this patient.','wa'];
+}
+const RES=(p,c)=>c.stg=='first'?FIRST[p.f]:c.res=='+'?['200 Active','ok']:c.res=='~'?['206 Partial','wa']:c.res=='run'?['Running','pu']:c.stg=='npi'?['400 NPI','wa']:c.stg=='e5'?['5xx Payer down','wa']:c.stg=='rpa'?['No match','']:['404 Not found',''];
+const getP=id=>byId.get(id)||pil.recs.find(p=>p.id==id);
+const CODE={A:'200',I:'200 Inactive','404':'404','400p':'400','400n':'400','5xx':'5xx','206':'206'},EP={est:'/v1/estimate',mcd:'/v1/medicaid',scan:'/v1/scan',rpa:'/v1/portal'};
+const NEXT={first:'Checking coverage with the payer submitted…',sug:'Retrying with the suggested payer…',npi:'Retrying with a backup NPI from the same group…',e5:'Waiting for the payer system, then retrying…',mcd:'Checking state Medicaid and managed care plans…',scan:'Running SCAN across supported payers to locate active coverage…',rpa:'Accessing the payer portal and retrieving eligibility details…'};
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,CHEV='<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6.5 6 2l4.5 4.5"/></svg>';
+const I={back:ic('<path d="M20 12H4M10 6l-6 6 6 6"/>'),gen:ic('<path d="M12 3v2M3 13a9 8 0 0 1 18 0H3ZM12 13v6a2 2 0 0 1-4 0"/>'),fin:ic('<path d="M9 7 7.5 3.5h9L15 7M9 7h6c3 2.5 5 5.500 5 8.500 0 3.500-2.500 5-8 5s-8-1.500-8-5C4 12.500 6 9.500 9 7ZM12 11v6M14 12.200c-2-1-3.600-.6-3.600.6 0 1.700 3.600.8 3.600 2.500 0 1.200-2 1.500-3.800.4"/>'),obl:ic('<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>'),spec:ic('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),tele:ic('<path d="M5 5h14v10H5zM2.500 19h19M12 7.500v5M9.500 10h5"/>'),pcp:ic('<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/>'),copy:ic('<path d="M9 8h11v12H9zM15 8V4H4v12h5"/>'),done:ic('<path d="m5 12.500 4.500 4.500L19 7.500"/>'),info:ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500h.01"/>'),warn:ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.500h.01"/>'),alarm:ic('<path d="M6 17v-5a6 6 0 0 1 12 0v5M4 20.500h16M4.500 17h15M12 2.500V4M3.500 6l1.200 1M20.500 6l-1.200 1"/>'),look:ic('<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>')};
+/* what the record was flagged for, in the order staff would act on it */
+const FIND={act:['Inactive policy on file','hi','alarm'],cob:['Additional policy detected','wa','warn'],pay:['Wrong payer submitted','hi','alarm'],dem:['Demographics mismatch','wa','warn'],ipa:['Third party payer detected','hi','alarm'],npi:['Provider NPI not credentialed','wa','warn'],rty:['Payer system unavailable','wa','warn']};
+const FLAG={I:['Inactive policy on file','hi','alarm'],'404':['Member not found','hi','alarm'],'400p':['Wrong payer submitted','hi','alarm'],'400n':['Provider NPI not credentialed','wa','warn'],'5xx':['Payer system unavailable','wa','warn'],'206':['Additional policy detected','wa','warn']};
+function detail(p,sts){const last=sts[sts.length-1],rep=st.rep>0&&st.rep<p.st.length,wait=p.ph==1.5,go=last?.res=='run'||rep||wait,full=sts.length==p.st.length,ok=full&&!go&&p.ok,open=!ok&&!go,tried=p.st.some(c=>c.stg=='rpa'),live=byId.has(p.id);
+  const e=elig(p),site=SITE[p.off]||SITE.Katy,oi=Math.max(0,Object.keys(SITE).indexOf(p.off)),cost=sts.reduce((t,c)=>t+(c.res!='run'&&billed(c)?st.A[c.api]:0),0),time=sts.reduce((t,c)=>t+(c.lat||0),0);
+  const F=ok?fixes(p,e,site):[],by=Object.fromEntries(F.map(f=>[f.k,f])),nx=rep?p.st[st.rep]:wait?p.st[1]:null;
+  const part=!ok&&full&&p.f=='206',old=!ok&&full&&p.f=='I',pend=old&&why(p)=='IP',mut=t=>`<span class="mut">${t}</span>`,none=mut(go?'Pending':'Not returned');
+  const thru={mcd:'Medicaid Endpoint',scan:'SCAN Endpoint'}[p.won]||STG[p.won];
+  /* one labelled field; a corrected one sits in a white box with the value it replaced */
+  const kv=(l,x,k,g)=>{const f=by[k],t=String(x).replace(/<[^>]+>/g,'');return`<div class="fl${f?' fxd':''}${g===1?' gy':''}${g==2?' full':''}"><dt><span>${l}</span>${f?`<small title="Submitted: ${esc(f.from)}">Submitted <s>${esc(brief(f.from))}</s></small>`:''}</dt><dd><span title="${esc(t)}">${typeof x=='string'?x.replace('UnitedHealthcare Community Plan','UHC Community Plan'):x}</span>${f?`<button class="cp" data-copy="${esc(f.to)}" aria-label="Copy ${l.toLowerCase()}" title="Copy">${I.copy}</button>`:''}</dd></div>`};
+  const gy=l=>[l,'Not included','',1];/* outside what this check returns */
+  const list=a=>`<dl class="kv">${a.map(x=>kv(...x)).join('')}</dl>`,two=(a,b)=>list([...a,...b]),sub=(t,i)=>`<div class="subh">${I[i]}<span>${title(t)}</span></div>`,sec=(t,b,c='',x='')=>`<details class="sec ${c}" open><summary><span>${title(t)}</span>${CHEV}${x}</summary>${b}</details>`,box=(t,a)=>`<div class="box"><h3>${t}</h3>${list(a)}</div>`,sq=(t,c='')=>`<span class="sq ${c}">${title(t)}</span>`;
+  const chip=(t,c,i,x='')=>`<span class="find ${c}">${I[i]}${title(t)}${x?`<em>${x}</em>`:''}</span>`,fl=p.f!='A'?FLAG[p.f]:null,fd=ok&&p.fix?FIND[p.fix]:null;
+  const finds=[fl?chip(...fl,ok?'Fixed':''):'',fd&&(!fl||fd[0]!=fl[0])?chip(...fd,'Fixed'):'',part||pend?chip('Missing '+low(p.miss||'Member ID'),'wa','warn'):'',ok&&!p.fix&&p.f=='A'?chip('No corrections needed','ok','done'):''].join('');
+  const id=x=>ok||part||old?esc(x):none,mo=x=>ok||part?esc(x):old?mut('Not applicable'):none;
+  const dep=p.sub=='Subscriber'&&ok,add=ok&&p.fix=='cob'?{pay:p.sec||p.sent,mid:p.sec?e.mid2:p.mid,k:kind(p.sec||p.sent)}:null,ms=n=>part||pend?(n==(p.miss||'Member ID')?'<span class="miss">Missing</span>':n=='Member ID'?e.mid2:n=='Group number'?'402918':n=='Effective date'?e.begin:esc(e.alt)):null,nada=ok||old?mut('None found'):none;
+  /* where this record was resolved, stage by stage */
+  const at=sts.map(c=>SG[c.stg]),trk=stages(SN.map((_,i)=>i==4?{v:'Not enabled',d:'',k:'off'}:nx&&SG[nx.stg]==i||last.res=='run'&&at[at.length-1]==i?{v:'Running',d:'In progress',k:'go'}:at.includes(i)?ok&&SG[p.won]==i?{v:'Resolved',d:`${at.filter(x=>x==i).length} API ${at.filter(x=>x==i).length>1?'calls':'call'}`,k:'on end'}:{v:'Checked',d:`${at.filter(x=>x==i).length} API ${at.filter(x=>x==i).length>1?'calls':'call'}`,k:'on'}:{v:ok?'Not needed':go?'Waiting':i==3&&!tried?'Available':'Not used',d:'',k:'off'})).replace('class="stg"','class="stg pst"');
+  const adr=`${e.addr}, ${live?p.off:'Katy'}, TX ${site[0]}`,sex=SEX[p.name]||'Not provided',status=ok||part?sq('Active'):old?sq('Inactive','off'):none;
+  const to=c=>c.stg=='sug'?(c.res=='+'?p.fin:'Suggested payer'):c.stg=='mcd'?(c.res=='+'?p.fin:MCD):c.stg=='scan'?'All supported payers':c.stg=='rpa'?(p.ok?p.fin:p.sent):p.sent;
+  const act=open&&!full?`<button class="btn" data-agent="${p.id}">Maximize recall</button>`:open&&!tried?`<button class="btn" data-rpa="${p.id}">Maximize recall</button>`:go?`<button class="btn" disabled>Running…</button>`:p.st.length>1?`<button class="btn lt" data-replay>Replay steps</button>`:'';
+  return`<div class="rtop"><button class="bk" data-back aria-label="Back to ${st.back=='pilot'?'pilot results':'patients'}" title="Back">${I.back}</button><h1 tabindex="-1">${esc(p.name)}</h1>${p.f=='A'&&!go?tag('Complete on first pass','ok'):tag(CODE[p.f]+(ok?' → Complete':go?' → Recovering':full?' → Manual review':', unresolved'),ok?'ok':'wa')}
+    <div class="stats"><div><span>Fields Corrected</span><b>${F.filter(f=>f.k!='resp').length}</b></div><div><span>API Calls</span><b>${sts.length}</b></div><div><span>Response Time</span><b>${S(time)}</b></div><div><span>Cost</span><b>${M2(cost)}</b></div></div><p class="mut sub">Processed ${DT(p.day)}${live?`, ${p.off} office`:', pilot file'}</p></div>
+  ${finds?`<div class="finds">${finds}</div>`:''}
+  ${trk}
+  <div class="rec"><div class="sheet">
+  ${sec('Fixes made by field',F.length?`<div class="fixg">${F.map(f=>`<div class="fixc"><h3>${f.f}</h3><s title="${esc(f.from)}">${esc(f.from)}</s><b title="${esc(f.to)}">${esc(f.to.replace('UnitedHealthcare Community Plan','UHC Community Plan'))}</b><span>Fixed through ${thru}</span></div>`).join('')}</div><div class="avd"><h3>Expected ${p.fix=='rty'?'Rejection':'Denial'} Avoided</h3>${pillc(RESP[p.fix][0],RESP[p.fix][1][0].toUpperCase()+RESP[p.fix][1].slice(1))}</div>`:`<p class="mut">${ok?'No corrections needed. Every submitted field matched the payer’s file.':go?'Fixes appear here once the agent confirms them.':full?'No field could be corrected. '+LEFT[why(p)]+'.':'No fixes yet. Run the agent to work this record.'}</p>`,'',ok&&p.fix?sq(FIX[p.fix]):'')}
+  ${sec('Patient demographics',`${box('Member information',[['Member name',esc(p.name)],['Date of birth',esc(p.sub=='Date of birth'&&!ok?badDob(p):p.dob),'dob'],['Gender',sex],['Relationship to subscriber',ok?e.rel:'Self','rel'],['Address',adr,'',2]])}${box('Subscriber information',[['Member ID',ok?e.mid:esc(p.mid),'mid'],['Member name',dep?'Jordan Ellisworth':esc(p.name),'sname'],['Date of birth',dep?'03/14/1961':esc(p.sub=='Date of birth'&&!ok?badDob(p):p.dob),'dob'],['Gender',dep?'Not provided':sex],['Address',adr,'',2]])}`)}
+  ${sec('Provider',two([['Name',DOC[oi]],['NPI',by.npi?by.npi.to:site[1],'npi']],[['Location',live?p.off:'Pilot file'],['Claim amount',M2(st.A.claim)]]))}
+  ${sec('Policy',`${sub('General information','gen')}${two([['Payer',id(p.fin),'payer'],['Member ID',id(e.mid),'mid'],['Plan status',status],['Coverage status',status,'cov'],['Plan dates',ok||part?e.begin+' to '+e.end:old?e.begin+' to '+e.term:none],['Plan type',id(e.kind),'plan']],[['Plan name',id(p.fin)],['Eligibility dates',ok||part?e.begin+' to '+e.end:old?e.begin+' to '+e.term:none],['Group name',id(e.gname)],['Group ID',id(e.grp)],['Insurance type',id(e.type)],['Claim routing',ok?esc(p.ipa||p.fin):none,'route']])}
+    ${(()=>{const T=ok&&p.ipa,X=part||pend||add,no=[!T&&['Third party administrator',nada],!X&&['Additional policy',nada]].filter(Boolean);
+      return(no.length?`<div style="margin-top:8px">${list(no.length>1?no:[[...no[0],'',2]])}</div>`:'')+(T?box('Third party administrator',[['Name',p.ipa,'tpa'],['Type','File claims to']]):'')+(X?box(pend?'Active policy found':'Additional policy',part||pend?[['Payer',esc(e.alt)],['Member ID',ms('Member ID')],['Plan name',ms('Plan name')],['Effective date',ms('Effective date')],['Group ID',ms('Group number'),'',2]]:[['Payer',esc(add.pay),'apay'],['Member ID',add.mid,'amid'],['Policy type','Secondary'],['Plan type',add.k]]):'')})()}
+    ${sub('Financials','fin')}${two([['Benefit structure',mo(e.ben)],gy('Copayment'),gy('Coinsurance'),gy('Member obligation')],[['Deductible, total',mo(e.ded)],['Deductible, remaining',mo(e.left)],['Out-of-pocket maximum, total',mo(e.max)],['Out-of-pocket maximum, remaining',mo(e.rem)]])}
+    ${sub('Specialty specific','spec')}${two([['Prior authorization',mo(e.pa)],['Qualified Medicare Beneficiary',mo(e.qmb)]],[['Total visits',mo('No limit')],['Remaining visits',mo('No limit')]])}
+    ${sub('Telehealth','tele')}${two([['Benefit structure',mo(e.tben)],gy('Copayment')],[gy('Coinsurance'),gy('Member obligation')])}
+    ${sub('Primary care physician','pcp')}${two([['Name',id(e.pcp[0])],['NPI',id(e.pcp[1])]],[['Organization',id(e.pcp[2]),'',2]])}`,'pol',sq('Standard check')+(ok||part?sq('In-network'):'')+sq('Checked '+new Date(p.day).toLocaleDateString('en-US'))+sq('Diagnostic imaging'))}
+  </div>
+  <section class="card agent"><div class="hd"><div><h2>Nirvana Agent</h2><p class="mut sm">Check history and how each step was resolved</p></div>${act}</div>
+  <div class="ban ${ok?'':'wa'} ${go?'go':''}" role="status">${go?'Agent running. Results update as it works each step.':ok?'Resolved. Eligibility confirmed.':full?'Manual review required.':'First pass finished. Recovery steps are available.'}</div>
+  <ol class="log">${sts.map((c,i)=>{const x=say(p,c);return`<li class="${x[1]}"><div class="stp"><h3><span class="sn">Stage ${SG[c.stg]+1}</span>${SSTG(c.stg)}</h3>${tag(...RES(p,c))}</div>${x[0]}<dl class="mini"><div><dt>Endpoint</dt><dd><code>${EP[c.api]}</code></dd></div><div><dt>Payer sent</dt><dd title="${esc(to(c))}">${esc(brief(to(c)))}</dd></div><div><dt>Response time</dt><dd>${c.lat?S(c.lat):'Running'}</dd></div><div><dt>Cost</dt><dd>${c.res=='run'?'Pending':billed(c)?M2(st.A[c.api]):'Not billed'}</dd></div>${c.stg=='npi'?`<div><dt>NPI sent</dt><dd>${NPI2[sts.slice(0,i).filter(q=>q.stg=='npi').length]}</dd></div>`:''}</dl></li>`}).join('')}${nx?`<li class="run"><div class="stp"><h3><span class="sn">Stage ${SG[nx.stg]+1}</span>${SSTG(nx.stg)}</h3>${tag('Running','pu')}</div>${NEXT[nx.stg]}</li>`:''}</ol>
+  ${!open?'':!full?`<div class="cta"><h3>Run the Nirvana Agent on this record</h3><p class="sm mut">Applies each recovery step in sequence until a complete result is found.</p></div>`:tried?'<div class="cta"><h3>All recovery steps completed</h3><p class="sm mut">Contact the patient for updated insurance information.</p></div>':`<div class="cta"><h3>${p.f=='I'?'Confirm with the payer portal?':'Recover the details directly?'}</h3><p class="sm mut">The APIs could not complete this record. A portal agent can retrieve eligibility from the payer portal. ${M2(st.A.rpa)} per request.</p><button class="btn dk" data-rpa="${p.id}">Trigger portal RPA</button></div>`}
+</section></div>`}
+V.record=()=>{const p=getP(st.pid);return p?detail(p,shown(p)):''};
+let rt;
+function replay(){clearInterval(rt);st.rep=1;render();const n=getP(st.pid).st.length;rt=setInterval(()=>{if(++st.rep>=n){clearInterval(rt);st.rep=0}render()},1300)}
+const shown=p=>st.rep?p.st.slice(0,st.rep):(p.ph==1||p.ph==1.5)&&p.f!='A'?p.st.slice(0,1):p.st;
+function portal(p){p.st.push({stg:'rpa',api:'rpa',res:'run',lat:0});render();
+  setTimeout(()=>{const c=p.st[p.st.length-1],r=rng(p.seed+5),win=r()<(p.f=='I'?.25:.75);c.lat=65+r()*55;c.res=win?'+':'-';p.lat+=c.lat;
+    if(win){p.ok=true;p.won='rpa';p.fix={I:'act','404':'dem','206':'cob','400p':'pay'}[p.f]||'rty';p.sub={'404':'Member ID','206':'Primary policy','400p':'Commercial payer'}[p.f]||'';if(p.f!='404'&&p.fix!='rty')p.fin=pick(r,COM.filter(x=>x!=p.sent))}
+    if(byId.has(p.id))cache={};render()},2200)}
+
+/* ---------- ROI ---------- */
+V.roi=()=>{const a=cur(),o=roi(a),A=st.A;
+  const kb=(l,top,c='')=>`<section class="hero ${c?'':'sub'}" style="display:block;margin-top:${top}px"><div class="eq kb ${c}">${l.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><p class="mut sm">${x[2]}</p></div>`).join('')}</div></section>`;
+  const sum=()=>`${kb([['Overall spend',M(o.spend),`${N(a.n)} records at ${M2(o.spend/a.n)}`],['Total labor savings',M(o.labor),`${N(o.hrs)} hours saved`],['Total revenue recovered',M(o.prot),`${N(a.denial)} claims corrected`],['Eligibility-related denials',DENY[1]+'%',`↓ Down from ${DENY[0]}% before Nirvana`]],0,'five')}
+  <h2 class="part">Labor savings</h2>${kb([['ROI on labor savings',o.lx.toFixed(1)+'x','Savings ÷ spend'],['Labor cost savings',M(o.labor),`At ${M(A.hr)} per hour`],['Hours saved',N(o.hrs),'Manual fix time avoided'],['Records corrected',N(a.fixed),`About ${a.fixed?Math.round(o.hrs*60/a.fixed):0} min saved each`]],0)}
+  <section class="card risk" style="margin-top:20px">${head('Labor savings by correction',title(RG[st.range][0]))}${tb([2.6,1.8],['Correction','Share of savings','Volume','Minutes per fix','Hours saved',`At ${M(A.hr)}/hour`],[...Object.keys(FIX).map(k=>({h:FIX[k],m:bar(o.h[k],o.hrs),c:[N(a.fix[k]||0),A[k],N(o.h[k]),M(o.h[k]*A.hr)]})),{h:'Total',k:'tot',c:[N(a.fixed),'',N(o.hrs),M(o.labor)]},{h:'Total Nirvana spend',k:'tot',c:['','','','÷ '+M(o.spend)]},{h:'ROI on labor savings',k:'tot big1',c:['','','',o.lx.toFixed(1)+'x']}],'sl')}</section>
+  <h2 class="part">Revenue recovered</h2>${kb([['ROI on revenue recovered',o.rx.toFixed(1)+'x','Revenue ÷ spend'],['Revenue recovered',M(o.prot),`${A.lost}% of claim value`],['Claims corrected',N(a.denial),'Fixed before submission'],['Claim value corrected',M(o.gross),`At ${M(A.claim)} per claim`]],0)}
+  <section class="card risk" style="margin-top:20px">${head('Revenue recovered by correction',title(RG[st.range][0]))}${tb([2.6,1.8],['Correction','Share of revenue','Claims',`At ${M(A.claim)}/claim`,'Otherwise uncollected','Revenue recovered'],[...Object.keys(FIX).filter(k=>k!='npi'&&k!='rty').map(k=>{const c=a.fix[k]||0;return{h:FIX[k],m:bar(c,a.denial),c:[N(c),M(c*A.claim),`× ${A.lost}%`,M(c*A.claim*A.lost/100)]}}),{h:'Total',k:'tot',c:[N(a.denial),M(o.gross),`× ${A.lost}%`,M(o.prot)]},{h:'Total Nirvana spend',k:'tot',c:['','','','÷ '+M(o.spend)]},{h:'ROI on revenue recovered',k:'tot big1',c:['','','',o.rx.toFixed(1)+'x']}],'sl')}<p class="note">NPI and payer downtime retries are excluded to keep this estimate conservative.</p></section>
+  <section class="card risk" style="margin-top:34px">${head('Spend by API','',[['Total spend',M(o.spend)]])}${tb([1.6,3],['API','Portion of spend','% of spend','Billed calls','Spend'],Object.keys(API).map(k=>({h:API[k],m:bar(o.sp[k],o.spend),c:[P(o.sp[k],o.spend,0),N(a.bill[k]||0),M(o.sp[k])],x:k=='est'?`<div class="bkw"><h4>Estimate Spend by Reason</h4>${Object.keys(STG).filter(s=>STAPI[s]=='est').map(s=>{const n=a.step[s]||0,c=n*A.est;return`<div class="bk1 sp1"><span>${title(STG[s])}</span>${bar(c,o.sp.est)}<span class="num">${N(n)} calls</span><b class="num">${M(c)}</b></div>`}).join('')}</div>`:''})),'sl')}</section>`;
+  /* agreed values are read-only: nothing on this tab can be edited */
+  const LOCK=ic('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.500a4 4 0 0 1 8 0v3M12 14.500v2"/>'),pill=`<span class="lkp">${LOCK}Locked</span>`;
+  const grp=(t,l)=>`<section class="lks"><div class="lkh"><h2>${t}</h2>${pill}</div><div class="lkg" style="--n:${l.length}">${l.map(x=>`<div><h3>${x[0]}</h3><b>${x[1]}<small>${x[2]}</small></b><p>${x[3]}</p></div>`).join('')}</div></section>`;
+  const ass=()=>`<section class="lkb"><i>${LOCK}</i><div><h2>Agreed values, locked for reporting</h2><p>To change a value, contact your Nirvana account team.</p></div></section>
+  ${grp('Contract pricing',Object.keys(API).map(k=>[API[k],M2(A[k]),'per call',APIN[k]]))}
+  ${grp('ROI exercise values',[['Hourly labor cost',M(A.hr),'per hour','Cost of the staff who correct records by hand'],['Average claim value',M(A.claim),'per claim','Average value of a claim across all offices'],['Share otherwise uncollected',A.lost+'%','of claim value','Some denied claims are reworked and paid, so only this share counts']])}
+  <div class="lk2"><section class="lks"><div class="lkh"><h2>Manual effort per correction</h2>${pill}</div><div class="mn">${Object.keys(FIX).map(k=>`<div><span>${FIX[k]}</span><b>${A[k]} <small>min</small></b></div>`).join('')}</div></section>
+  <section class="res"><h2>Resulting ROI</h2><div class="o">${o.lx.toFixed(1)}x</div><p>Return from labor savings alone, ${rangeName()}</p><dl>${[['Total spend',M(o.spend)],['Labor cost savings',M(o.labor)],['Revenue recovered',M(o.prot)],['ROI on revenue recovered',o.rx.toFixed(1)+'x']].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></section></div>`;
+  return`<div style="margin-bottom:20px">${seg('roi',st.roi,[['sum','Summary'],['ass','Assumptions']],'ROI view')}</div>${st.roi=='sum'?sum():ass()}`};
+
+/* ---------- settings ---------- */
+function project(){const S=st.S,on=k=>k=='first'||S[k];let n=0,ok=0,c=0,t=[];for(const p of inRange('720')){n++;if(p.ok&&on(p.won))ok++;let l=0;for(const s of p.st)if(on(s.stg)){l+=s.lat;if(billed(s))c+=st.A[s.api]}t.push(l)}return{ok:ok/n*100,c:c/n,p95:q(t,.95)}}
+const STEPS=[['sug','Suggested payer retry','Resubmit with the payer indicated in the response'],['npi','NPI retry','Substitute a credentialed NPI from the same group'],['e5','Payer downtime retry','Resubmit once the payer is back online'],['mcd','Medicaid','Check state Medicaid and identify the MCO'],['scan','SCAN','Search supported payers for active coverage'],['rpa','Portal RPA','Retrieve fields not available through the APIs']];
+V.configure=()=>{const S=st.S,j=project(),sel=(k,o)=>`<select data-s="${k}" aria-label="${k}">${o.map(x=>`<option value="${x[0]}" ${x[0]==S[k]?'selected':''}>${x[1]}</option>`).join('')}</select>`;
+  const sw=(k,t,d,x='')=>`<div class="set"><div><label for="s_${k}"><h3>${t}</h3></label><p>${d}</p></div><div style="display:flex;gap:12px;align-items:center">${x}<input class="sw" type="checkbox" role="switch" id="s_${k}" data-t="${k}" ${S[k]?'checked':''}></div></div>`;
+  return`<div class="g2 a" style="margin-top:0"><div><section class="card"><div class="hd"><h2>Intent</h2></div><div class="ints"><button data-int="recall" aria-pressed="${S.intent=='recall'}"><b>Maximize recall</b>Identify active coverage and correct errors that lead to denials. Recommended for RCM teams.</button><button data-int="cost" aria-pressed="${S.intent=='cost'}"><b>Cost-share accuracy</b>Return complete patient responsibility at low latency. Recommended for patient intake teams.</button></div></section>
+  <section class="card" style="margin-top:20px"><div class="hd"><h2>Recovery steps</h2></div>${STEPS.map(s=>sw(s[0],s[1],s[2]+(s[0]=='rpa'?`, ${M2(st.A.rpa)} each`:''),s[0]=='npi'?sel('npis',[['1','1 backup'],['2','2 backups']]):s[0]=='e5'?sel('wait',[['15','After 15s'],['30','After 30s'],['60','After 60s']]):'')).join('')}<div class="set"><div><h3 class="mut">Phone agents</h3><p>${PHONE}</p></div>${tag('Not enabled')}</div></section></div>
+  <div><section class="card"><h2>Projected performance</h2><p class="mut sm" style="margin-top:2px">Based on the last 30 days</p><div class="chain" style="margin-top:14px"><span>Fully automated</span><b>${Math.round(j.ok)}%</b><span>Blended cost per record</span><b>$${j.c.toFixed(3)}</b><span>p95 response time</span><b>${S2(j.p95)}</b></div></section>
+  <section class="card" style="margin-top:20px"><div class="hd"><h2>Notifications and routing</h2></div>${sw('hook','Webhook on completion','Deliver results to your system as each record completes')}${sw('work','Manual review worklist','Route incomplete records to your team with the reason')}</section>
+  <section class="card" style="margin-top:20px"><div class="hd"><h2>API request</h2></div><pre>${esc(`POST /v1/resolve
+{
+  "intent": "${S.intent=='recall'?'maximize_recall':'cost_share_accuracy'}",
+  "steps": [${STEPS.filter(s=>S[s[0]]).map(s=>`"${{sug:'suggested_payer',npi:'npi_retry',e5:'retry_5xx',mcd:'medicaid',scan:'scan',rpa:'portal_rpa'}[s[0]]}"`).join(',\n    ')}],
+  "patients": [ ... ]
+}
+
+202 Accepted
+{ "job_id": "job_8f21", "status": "running" }`)}</pre></section></div></div>`};
+const S2=S;
+
+/* ---------- pilot ---------- */
+const pil={step:0,recs:[],agent:false,i:0,phase:0,pg:0,name:'',cols:[]};
+let tick;
+const FRONT=[0,8,6,0,21,9,14,12,5,17,1,24,0,19,2];
+function loadPilot(rows,name){clearInterval(tick);pil.recs=[];const n=rows?rows.length:750;for(let i=0;i<n;i++){const p=mk(9100001+i*7919,Date.now(),i<FRONT.length?FRONT[i]:undefined);p.id='p'+i;p.ph=0;if(rows){const r=rows[i];if(r.n)p.name=r.n;if(r.d)p.dob=r.d;if(r.m)p.mid=r.m}pil.recs.push(p)}pil.name=name;pil.step=1;pil.i=0;pil.phase=0;pil.pg=0;render()}
+function startPilot(){pil.step=2;pil.paused=false;pil.phase=1;pil.i=0;run();render()}
+function run(){clearInterval(tick);tick=setInterval(()=>{
+  if(pil.phase==1){const k=pil.i<15?1:Math.max(4,Math.ceil(pil.recs.length/90));for(let j=0;j<k&&pil.i<pil.recs.length;j++)pil.recs[pil.i++].ph=1;if(pil.i>=pil.recs.length){pil.phase=2;if(pil.agent)agentOn()}}
+  else if(pil.phase==3){const k=pil.done<10?1:3;for(let j=0;j<k;j++){const p=pil.todo.shift();if(p){p.ph=2;pil.done++}}pil.todo.slice(0,3).forEach(p=>p.ph=1.5);if(!pil.todo.length)pil.phase=4}
+  if(pil.phase==2||pil.phase==4)clearInterval(tick);
+  if(st.v=='pilot')render()},pil.phase==3?260:130)}
+function hold(){pil.paused=!pil.paused;pil.paused?clearInterval(tick):run();render()}
+function agentOn(){pil.paused=false;pil.todo=pil.recs.filter(p=>p.f!='A'&&p.ph<2);pil.done=0;pil.phase=3;run()}
+function pstat(){let n=0,f=0,ok=0;const done=[];for(const p of pil.recs)if(p.ph){n++;if(p.f=='A')f++;const full=p.f=='A'||p.ph==2;if(full&&p.ok)ok++;done.push(full?p:{...p,st:p.st.slice(0,1),ok:false,fix:''})}const a=agg(done);return{n,f,ok,a,o:roi(a)}}
+function prow(p){const w=p.ph==1.5,hd=w&&pil.paused&&!p.solo,o=!p.ph,full=p.f=='A'||p.ph==2;return`<tr data-p="${o?'':p.id}"><td><button class="link">${esc(p.name)}</button></td><td>${brief(p.sent)}</td><td>${o?'<span class="mut">Queued</span>':tag(...FIRST[p.f])}</td><td class="trail">${o?'':w?`<span class="mut">${hd?'Paused':'In progress…'}</span>`:trail(full?p:{st:p.st.slice(0,1)})}</td><td>${o||w?'':full?(!p.ok?'<span class="mut">Not resolved</span>':p.won=='first'?'<span class="mut">First Pass</span>':tag(SSTG(p.won),'pu')):`<button class="btn dk" style="min-height:36px;padding:0 14px" data-agent="${p.id}">Run Nirvana Agent</button>`}</td><td>${o?'':w?tag(hd?'Paused':'In progress',hd?'':'pu'):full?finalTag(p):tag('Unresolved','wa')}</td></tr>`}
+function stats(){const s=pstat(),tot=pil.recs.length,pc=x=>s.n?x/s.n*100:0,on=pil.phase>=3||s.ok>s.f;
+  return`<section class="hero"><div><h2 style="font-size:26px">${pil.paused?(pil.phase==1?`Paused at ${N(s.n)} of ${N(tot)} records`:`Agent paused, ${N(pil.todo.length)} records remaining`):pil.phase==1?`Processing ${N(s.n)} of ${N(tot)} records`:pil.phase==3?`Agent processing ${N(pil.todo.length)} unresolved records`:s.ok>s.f?`${N(s.ok-s.f)} additional records completed`:`${N(tot-s.ok)} records unresolved`}</h2><p class="mut" style="margin-top:8px">${pil.paused?'Results so far are saved. Resume to continue where the run stopped.':pil.phase==2&&s.ok==s.f?'Enable the Nirvana Agent to continue recovery.':pil.phase==4?'All recovery steps have been applied.':'Results update as each record completes.'}</p></div>
+  <div><div class="cmp f"><span>First pass</span><div class="bar"><i style="width:${pc(s.f)}%"></i></div><b>${Math.round(pc(s.f))}%</b></div><div class="cmp"><span>With agent</span><div class="bar"><i style="width:${on?pc(s.ok):0}%"></i></div><b>${on?Math.round(pc(s.ok))+'%':'Off'}</b></div></div></section>
+  <div class="row"><div><b>${Math.round(pc(s.ok))}% <small>(${N(s.ok)})</small></b><span>Fully automated</span></div><div><b>${N(s.a.fixed)}</b><span>Records corrected or recovered</span></div><div><b>${N((s.a.fix.cob||0)+(s.a.fix.pay||0)+(s.a.fix.act||0))}</b><span>Coverage, COB and payer corrections</span></div><div><b>${M2(s.o.spend)}</b><span>Cost of this pilot</span></div></div>`}
+const PP=15;
+V.pilot=()=>{const L=['Upload','Confirm','Results'],s=pil.step;
+  const head=`<ol class="steps">${L.map((x,i)=>`<li class="${i==s?'on':i<s?'dn':''}"><i>${i<s?'✓':i+1}</i>${x}</li>`).join('')}</ol>`;
+  if(!s)return head+`<div class="top"><div><h1>Run a pilot on your patient sample</h1><p class="mut" style="margin-top:8px">Upload a file and review results as they are processed. No integration is required.</p></div></div><section class="card drop" id="drop"><h2>Drop your CSV here</h2><p class="mut" style="margin-top:8px">Required: first_name, last_name, dob, zip, NPI. Optional: payer_id, member_id, state.</p><div class="tools"><button class="btn" data-sample>Use sample file (750 patients)</button><span class="btn lt file">Choose a file<input type="file" id="csv" accept=".csv,text/csv" aria-label="Choose a CSV file"></span></div><p class="note" style="margin-inline:auto">In this prototype, files stay in your browser and results are simulated. Do not upload real patient data.</p></section>`;
+  if(s==1)return head+`<div class="top"><div><h1>Confirm pilot settings</h1><p class="mut" style="margin-top:8px">${esc(pil.name)}</p></div></div><section class="card" style="max-width:760px"><div class="set"><div><h3>Intent</h3><p>Identify active coverage and correct errors that lead to denials</p></div>${tag('Maximize recall','pu')}</div><div class="set"><div><label for="ag"><h3>Maximize recovery with the Nirvana Agent</h3></label><p>Applies retries, Medicaid, SCAN and portal RPA to every unresolved record. This can also be enabled after the first pass.</p></div><input class="sw" id="ag" type="checkbox" role="switch" data-ag ${pil.agent?'checked':''}></div><div class="tools" style="margin:18px 0 0"><button class="btn" data-start>Run pilot</button><button class="btn lt" data-again>Choose a different file</button></div></section>`;
+  const pages=Math.ceil(pil.recs.length/PP);
+  return head+`<div class="top"><div><h1>Pilot results</h1><p class="mut" style="margin-top:8px">${esc(pil.name)}</p></div><div class="tools" style="margin:0;align-items:center"><label for="ag2"><b>Maximize recovery</b></label><input class="sw" id="ag2" type="checkbox" role="switch" data-ag ${pil.agent?'checked':''} ${pil.phase>2?'disabled':''}>${pil.phase==1||pil.phase==3?`<button class="btn ${pil.paused?'':'dk'}" data-hold>${pil.paused?'Resume run':'Pause run'}</button>`:''}<button class="btn lt" data-again>Start over</button></div></div><div id="pst">${stats()}</div>
+  <section class="card" style="margin-top:20px"><div class="scroll"><table class="pl pz"><colgroup><col style="width:15%"><col style="width:20%"><col style="width:12%"><col style="width:25%"><col style="width:16%"><col style="width:12%"></colgroup><thead><tr><th>Patient</th><th>Payer submitted</th><th>Initial response</th><th>Recovery path</th><th>Resolved by</th><th>Outcome</th></tr></thead><tbody id="prw">${pil.recs.slice(pil.pg*PP,pil.pg*PP+PP).map(prow).join('')}</tbody></table></div><div class="tools" style="margin:16px 0 0;align-items:center"><button class="btn lt" data-ppg="-1" ${pil.pg?'':'disabled'}>Previous</button><span class="mut">Page ${pil.pg+1} of ${pages}</span><button class="btn lt" data-ppg="1" ${pil.pg<pages-1?'':'disabled'}>Next</button></div></section>`};
+function csv(t){const L=t.split(/\r?\n/).filter(x=>x.trim()),sp=l=>(l.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[]).map(x=>x.replace(/,$/,'').replace(/^"|"$/g,'').trim()),h=sp(L[0]||'').map(x=>x.toLowerCase()),g=(r,k)=>r[h.indexOf(k)]||'';return L.slice(1,2001).map(l=>{const r=sp(l);return{n:(g(r,'first_name')+' '+g(r,'last_name')).trim(),d:g(r,'dob'),m:g(r,'member_id')}})}
+const readFile=f=>f&&f.text().then(t=>{const r=csv(t);if(r.length)loadPilot(r,f.name)});
+
+/* ---------- trend chart ---------- */
+const lab=t=>RG[st.range][2]==24?D(t):+st.range==24?DT(t):H(t);
+const pts=()=>[...cur().bins.values()].filter(b=>b.n>=12).sort((a,b)=>a.d-b.d).slice(RG[st.range][2]==24?1:0).map(b=>({d:b.d,n:b.n,f:b.f/b.n*100,o:b.o/b.n*100}));
+let tw=0;
+function trend(){const el=$('#trend');if(!el)return;const P=pts(),W=el.clientWidth,H=230,l=46,r=8,t=26,b=26,lo=60,hi=100;if(W<50||!P.length)return;tw=W;
+  const x=i=>l+(W-l-r)*(P.length<2?1:i/(P.length-1)),y=v=>t+(H-t-b)*(1-(Math.max(lo,v)-lo)/(hi-lo)),ln=k=>P.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p[k]).toFixed(1)).join('');
+  let ax=[0,Math.floor((P.length-1)/2),P.length-1].map((i,j)=>({s:lab(P[i].d),c:x(i),a:['start','middle','end'][j]}));
+  if(+st.range>=1440){/* longer periods: one label per month, centered on its days, shortened until they fit */
+    const g=[];P.forEach((p,i)=>{const d=new Date(p.d),k=d.getMonth(),z=g[g.length-1];if(z&&z.k==k)z.j=i;else g.push({k,d,i,j:i})});
+    const mo=(m,f)=>m.d.toLocaleDateString('en-US',{month:f}),big=g.filter(m=>m.j-m.i>3);
+    for(const f of[m=>(m.k==8?'Sept':mo(m,'long'))+' '+m.d.getFullYear(),m=>mo(m,'short')+' '+m.d.getFullYear(),m=>mo(m,'short')]){
+      ax=big.map(m=>{const s=f(m),w=s.length*8;return{s,w,a:'middle',c:Math.max(l+w/2,Math.min(W-r-w/2,(x(m.i)+x(m.j))/2))}});
+      if(ax.every((t,i)=>!i||t.c-t.w/2>=ax[i-1].c+ax[i-1].w/2+6))break}}
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Share of records fully automated over time, on first pass and in total"><g font-size="13" fill="#c8bcda">${[60,70,80,90,100].map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff1f"/><text x="0" y="${y(v)+4}">${v}%</text>`).join('')}${ax.map(t=>`<text x="${t.c}" y="${H-4}" text-anchor="${t.a}">${t.s}</text>`).join('')}</g>
+  <path d="${ln('f')}" fill="none" stroke="#9f93b0" stroke-width="2" stroke-linejoin="round"/><path d="${ln('o')}" fill="none" stroke="#b9a3ff" stroke-width="3" stroke-linejoin="round"/>
+  <g font-size="13" font-weight="700"><rect x="${l}" y="5" width="14" height="4" rx="2" fill="#b9a3ff"/><text x="${l+20}" y="12" fill="#fff">Fully Automated</text><rect x="${l+146}" y="5" width="14" height="4" rx="2" fill="#9f93b0"/><text x="${l+166}" y="12" fill="#c8bcda">First Pass</text></g><g id="hv"></g></svg><div class="tip" hidden></div>`;
+  const s=el.firstChild,tip=el.querySelector('.tip'),hv=el.querySelector('#hv');
+  s.onpointermove=e=>{const bx=s.getBoundingClientRect(),i=Math.max(0,Math.min(P.length-1,Math.round((e.clientX-bx.left-l)/(W-l-r)*(P.length-1)))),p=P[i];hv.innerHTML=`<line x1="${x(i)}" x2="${x(i)}" y1="${t}" y2="${H-b}" stroke="#ffffff66"/><circle cx="${x(i)}" cy="${y(p.o)}" r="5" fill="#b9a3ff" stroke="#2a1b41" stroke-width="2"/><circle cx="${x(i)}" cy="${y(p.f)}" r="5" fill="#9f93b0" stroke="#2a1b41" stroke-width="2"/>`;tip.hidden=false;tip.innerHTML=`<b>${lab(p.d)}</b>, ${N(p.n)} records<br>Fully Automated ${Math.round(p.o)}%<br>First Pass ${Math.round(p.f)}%`;tip.style.top='0px';tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x(i)+(x(i)>W/2?-tip.offsetWidth-12:12)))+'px'};
+  s.onpointerleave=()=>{tip.hidden=true;hv.innerHTML=''}}
+const ro=new ResizeObserver(()=>{const e=$('#trend');if(e&&e.clientWidth!=tw)trend()});
+
+/* ---------- wiring ---------- */
+/* patch the page in place, so nothing flickers and focus and scroll survive live updates */
+function same(a,b){if(a.nodeType!=b.nodeType||a.nodeName!=b.nodeName)return false;return a.nodeType!=1||(a.id==b.id&&a.className.split?.(' ')[0]==b.className.split?.(' ')[0])}
+function patch(a,b){let i=0;const B=[...b.childNodes];for(const n of B){const o=a.childNodes[i++];if(!o)a.append(n);else if(!same(o,n))o.replaceWith(n);else if(o.nodeType!=1){if(o.data!=n.data)o.data=n.data}else{
+    for(const x of[...o.attributes])if(!n.hasAttribute(x.name)&&!(x.name=='open'))o.removeAttribute(x.name);for(const x of n.attributes)if(o.getAttribute(x.name)!=x.value)o.setAttribute(x.name,x.value);
+    if(o.nodeName=='INPUT'){if(o.type=='checkbox')o.checked=n.checked;else if(o!=document.activeElement&&o.type!='file')o.value=n.value}
+    if('keep'in o.dataset)continue;patch(o,n);if(o.nodeName=='SELECT'&&o!=document.activeElement)o.value=n.value}}
+  while(a.childNodes.length>B.length)a.lastChild.remove()}
+/* title case for headings, labels, buttons and table text; full sentences stay in sentence case */
+const SMALL=new Set('a an and as at by for from in of on or per the through to with'.split(' '));
+const title=s=>s.replace(/\bp95\b/g,'P95').replace(/\b[a-z]+\b/g,(w,i)=>(s.slice(0,i).trim()&&SMALL.has(w))||/['’]/.test(s[i-1]||'')?w:w[0].toUpperCase()+w.slice(1));
+const LABELS='.fl dt>span,.fl dd>span,.mn span,.kp .in span,h1,h2,h3,th,dt,dd,option,summary,button:not([data-int]),.btn,.tag,.ints b,.steps li,.row span,.eq span,.cmp span,.chain span,.fx.rk>span,.hero div.mut,.log .sm,label b,td:not(.num):not([colspan]),td b,td label,td>span.mut';
+const titles=root=>{for(const e of root.querySelectorAll(LABELS))for(const n of e.childNodes)if(n.nodeType==3){const s=title(n.data);if(s!=n.data)n.data=s}};
+const put=(el,html)=>{const t=document.createElement(el.nodeName);t.innerHTML=html;titles(t);patch(el,t)};
+const $i=id=>document.getElementById(id);
+let last='';
+$i('range').innerHTML=Object.entries(RG).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$i('tabs').innerHTML=TABS.map(t=>`<button data-go="${t[0]}">${t[1]}</button>`).join('');
+titles($i('range'));titles($i('tabs'));
+function mark(){const b=$i('tabs').querySelector('[aria-current]');if(b){$i('tabs').style.setProperty('--tx',b.offsetLeft+'px');$i('tabs').style.setProperty('--tw',b.offsetWidth+'px')}}
+function render(){const v=st.v,rec=v=='record',pilot=v=='pilot'||(rec&&st.back=='pilot'),h=HEAD[v];
+  $i('bar').hidden=pilot||rec;$i('org').textContent=pilot?'New customer':'Radiology Associates';
+  for(const[i,x]of[['navLive',!pilot],['navPilot',pilot]])x?$i(i).setAttribute('aria-current','page'):$i(i).removeAttribute('aria-current');
+  if(h){$i('ttl').textContent=title(h[0]);$i('subt').textContent=h[1];$i('subt').hidden=!h[1];$i('range').value=st.range;$i('rngw').style.visibility=v=='configure'?'hidden':'';
+    for(const b of $i('tabs').children)b.dataset.go==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');mark()}
+  const html=V[v](),key=v+(rec?st.pid:pilot?pil.step:'');
+  if(key!=last){app.innerHTML=html;titles(app);last=key;app.classList.remove('in');void app.offsetWidth;app.classList.add('in');ro.disconnect();const t=$('#trend');if(t)ro.observe(t)}else put(app,html);
+  trend();
+  const d=$('#drop');if(d){d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();readFile(e.dataTransfer.files[0])}}}
+/* a record opens as its own page; going back returns to the same row */
+let sy=0;
+const push=v=>{try{history.pushState(null,'','#'+v)}catch(e){/* file previews do not allow history */}};
+function leave(v){clearInterval(rt);const was=st.v=='record';st.rep=0;st.pid='';st.v=v;render();scrollTo({top:was&&v==st.back?sy:0,behavior:'instant'})}
+function open(id){if(!getP(id))return;sy=scrollY;st.back=st.v;st.pid=id;st.rep=0;st.v='record';render();scrollTo({top:0,behavior:'instant'});push('record');$('h1')?.focus({preventScroll:true})}
+function go(v){if(v==st.v)return;leave(v);push(v)}
+document.addEventListener('click',e=>{if(!e.target.closest('#me'))$i('me').open=false;const b=e.target.closest('button,tr[data-p]');if(!b||b.disabled)return;const d=b.dataset;
+  if('go'in d)go(d.go);else if('back'in d)go(st.back);else if('copy'in d)navigator.clipboard?.writeText(d.copy).then(()=>{b.innerHTML=I.done;b.classList.add('dn');setTimeout(()=>{b.innerHTML=I.copy;b.classList.remove('dn')},1200)}).catch(()=>{});else if('replay'in d)replay();else if(d.roi){st.roi=d.roi;render()}
+  else if(d.open){Object.assign(st,{fo:d.open,fs:'',fp:'',fl:'',q:'',pg:0});go('patients')}
+  else if(d.pg){st.pg+=+d.pg;render()}else if(d.ppg){pil.pg+=+d.ppg;render()}
+  else if(d.int){st.S.intent=d.int;Object.assign(st.S,{sug:1,npi:1,e5:1,mcd:1,scan:d.int=='recall'?1:0,rpa:1});render()}
+  else if('sample'in d)loadPilot(null,'Sample file, 750 patients');else if('again'in d){clearInterval(tick);pil.step=0;pil.agent=false;render()}else if('start'in d)startPilot();else if('hold'in d)hold()
+  else if(d.agent){const p=getP(d.agent);p.solo=1;p.ph=1.5;render();setTimeout(()=>{p.ph=2;render()},1200)}
+  else if(d.rpa)portal(getP(d.rpa));
+  else{const r=b.closest('tr[data-p]');if(r&&r.dataset.p)open(r.dataset.p)}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){const m=$i('me');if(m.open){m.open=false;m.firstElementChild.focus()}else if(st.v=='record')go(st.back)}});
+$i('range').onchange=e=>{st.range=e.target.value;st.pg=0;render()};
+app.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+  if(t.id=='q'||t.id=='fo'||t.id=='fs'||t.id=='fp'||t.id=='fl'){st[t.id]=t.value;st.pg=0;put($('#plist'),plist());$('#pc').textContent=N(flt.length)+' Records'}
+  else if(d.t){st.S[d.t]=t.checked?1:0;render()}else if(d.s){st.S[d.s]=t.value;render()}
+  else if('ag'in d){pil.agent=t.checked;if(pil.step==2&&pil.phase==2&&t.checked){agentOn();render()}}
+  else if(t.id=='csv')readFile(t.files[0])});
+const fromHash=()=>{const h=location.hash.slice(1)||'overview';if(V[h]&&h!='record'&&h!=st.v)leave(h)};
+addEventListener('popstate',fromHash);addEventListener('hashchange',fromHash);addEventListener('resize',mark);document.fonts?.ready.then(mark);
+
+/* new records arrive while the page is open */
+let seq=0,came=0;
+function arrive(){const w=came++%2?'first':MIX[((came>>1)+4)%MIX.length];let p;do p=mk((T0%1e9)+(++seq)*7919,Date.now());while(p.won!=w);who(p,-came);recs.unshift(p);byId.set(p.id,p);
+  for(const R in cache){if(+R<=24)delete cache[R];else add(cache[R],p,RG[R][2],true)}
+  const busy=document.activeElement?.matches?.('#app input,#app select');
+  if(document.visibilityState=='visible'&&!st.pid&&!busy&&(st.v=='overview'||st.v=='usage'||(st.v=='roi'&&st.roi=='sum')||(st.v=='patients'&&!st.pg)))render();
+  setTimeout(arrive,4000+Math.random()*5000)}
+setTimeout(arrive,4000);
+/* prepare the longer periods once the page is up, so switching is instant */
+const idle=self.requestIdleCallback||(f=>setTimeout(f,60)),jobs=['6','24','168','720',...[45,60,75,91].map(d=>d*24),'1440','2160'];
+const warm=()=>{const j=jobs.shift();if(j==null)return;typeof j=='number'?fill(j):cur(j);idle(warm)};
+const hot=self.claude?.hot;hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&d.v){if(!d.r90)delete d.range;if(!d.a32)delete d.A;st={...st,...d,A:{...A0},S:{...st.S,...d.S}};if(st.v=='record')st.v=st.back=='pilot'?'pilot':'patients';if(!V[st.v])st.v='overview';st.rep=0;if(!RG[st.range])st.range='2160';if(!PAY.some(p=>p[0]==st.fp))st.fp='';if(!OFF.some(o=>o[0]==st.fl))st.fl='';st.pid=''}const h=location.hash.slice(1);if(h=='record')st.v='patients';else if(V[h])st.v=h;render();setTimeout(warm,300)};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
